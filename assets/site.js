@@ -1,4 +1,4 @@
-/* Flowing line-ribbon background, scroll reveals and the top bar edge. */
+/* Redhead Games: background ribbon, scroll reveals, card tilt and the app demos. */
 (function () {
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -46,6 +46,71 @@
     }, { rootMargin: "0px 0px -8% 0px" });
     items.forEach(function (el) { io.observe(el); });
   }
+
+  // VANTA demo: layers shift with the pointer (or a drag), like leaning in front of a window.
+  document.querySelectorAll(".vanta-demo").forEach(function (box) {
+    var layers = Array.prototype.slice.call(box.querySelectorAll("[data-depth]"));
+    var tx = 0, ty = 0, cx = 0, cy = 0, idle = 0, running = false;
+    function set(e) {
+      var r = box.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      idle = 0; box.classList.add("touched");
+    }
+    box.addEventListener("pointermove", set);
+    box.addEventListener("pointerdown", set);
+    function frame(time) {
+      idle++;
+      if (idle > 120) { tx = Math.sin(time / 2600) * 0.7; ty = Math.cos(time / 3400) * 0.35; }
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      layers.forEach(function (l) {
+        var d = parseFloat(l.dataset.depth);
+        l.style.transform = "translate3d(" + (-cx * d * 4) + "%," + (-cy * d * 2.4) + "%,0) scale(" + (1 + d * 0.02) + ")";
+      });
+      if (running) requestAnimationFrame(frame);
+    }
+    if (reduce) return;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && !running) { running = true; requestAnimationFrame(frame); } else if (!e.isIntersecting) running = false; });
+    }).observe(box);
+  });
+
+  // ALYVE demo: soft glowing blobs drifting on a loop, drawn live.
+  document.querySelectorAll(".alyve-demo canvas").forEach(function (cv) {
+    var c = cv.getContext("2d"), run = false, W = 0, H = 0;
+    var cols = ["#ff2d95", "#7b2dff", "#00d1ff", "#ffb800", "#ff5a36"];
+    var blobs = cols.concat(cols).map(function (col, i) { return { col: col, a: i * 1.7, s: 0.6 + (i % 4) * 0.22, r: 0.32 + (i % 3) * 0.1 }; });
+    function fit() { var d = Math.min(devicePixelRatio || 1, 2); W = cv.width = cv.clientWidth * d; H = cv.height = cv.clientHeight * d; }
+    function paint(t) {
+      c.globalCompositeOperation = "source-over"; c.fillStyle = "#0b0614"; c.fillRect(0, 0, W, H);
+      c.globalCompositeOperation = "lighter";
+      blobs.forEach(function (b, i) {
+        var x = W * (0.5 + 0.38 * Math.sin(t * 0.00021 * b.s + b.a));
+        var y = H * (0.5 + 0.42 * Math.cos(t * 0.00017 * b.s + b.a * 1.3));
+        var r = W * b.r * (1 + 0.15 * Math.sin(t * 0.0006 + i));
+        var g = c.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, b.col + "cc"); g.addColorStop(1, b.col + "00");
+        c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 6.3); c.fill();
+      });
+      if (run) requestAnimationFrame(paint);
+    }
+    fit(); window.addEventListener("resize", fit);
+    if (reduce) { paint(4000); return; }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && !run) { run = true; requestAnimationFrame(paint); } else if (!e.isIntersecting) run = false; });
+    }).observe(cv);
+  });
+
+  // Live clocks on the demo Lock Screens.
+  var clocks = document.querySelectorAll("[data-clock]");
+  function tick() {
+    var d = new Date();
+    clocks.forEach(function (el) {
+      el.querySelector("b").textContent = d.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" });
+      el.querySelector("small").textContent = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+    });
+  }
+  if (clocks.length) { tick(); setInterval(tick, 15000); }
 
   // The ribbon: dozens of thin lines riding the same slow wave, violet to magenta to red.
   var canvas = document.getElementById("waves");
