@@ -8,12 +8,13 @@ Edit the APPS data, then rebuild and commit the generated HTML.
 import html, math, os, random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "3"  # cache-buster for site.css / site.js
+V = "4"  # cache-buster for site.css / site.js
 EMAIL = "ryanmullenuk@yahoo.co.uk"
 e = html.escape
 
 APP_STORE = "/img/badges/app-store.svg"
 MAC_STORE = "/img/badges/mac-app-store.svg"
+SHOT = "/img/shots/"
 
 # ---------------------------------------------------------------- data
 
@@ -34,13 +35,6 @@ APPS = [
       "City events announced on NOIRNET two nights ahead",
       "Six endings, from retiring to Spain to turning informant",
     ],
-    shots=[("phone", "/img/shots/noir-market/02_market.jpg", "Prices move every night. Big orders move the market."),
-           ("duo", "/img/shots/noir-market/duo-02_market.jpg", "On iPhone Duo: the market on one side, the street on the other"),
-           ("phone", "/img/shots/noir-market/05_noirnet.jpg", "The NOIRNET wire: true exactly half the time"),
-           ("phone", "/img/shots/noir-market/03_trade.jpg", "Buy low, sell high"),
-           ("duo", "/img/shots/noir-market/duo-04_noirnet.jpg", "NOIRNET, unfolded"),
-           ("phone", "/img/shots/noir-market/09_street.jpg", "Every encounter is a choice with visible odds"),
-           ("phone", "/img/shots/noir-market/10_ending.jpg", "Read your case file")],
     features=[
       ("Read the market", "Every city has its own cheap goods and its own big demand. Prices move every night, and city events are announced two nights ahead, so plan your route and time your moves."),
       ("Trust no one", "The NOIRNET wire brings price shocks, gossip and intel that's true exactly half the time. Your burner rings at all hours, and callers remember whether you paid."),
@@ -82,12 +76,6 @@ APPS = [
       "Every islander has a name, a home and a job",
       "Rule through love or fear, with consequences",
     ],
-    shots=[("mac", "/img/shots/aztlan-isle/mac-01-island.jpg", "From a campfire and a canoe of two settlers"),
-           ("phone", "/img/shots/aztlan-isle/phone-02-village.jpg", "A village of named islanders"),
-           ("mac", "/img/shots/aztlan-isle/mac-03-palace.jpg", "Tlatoani's Palace, with its courtyards, pools and fountains"),
-           ("phone", "/img/shots/aztlan-isle/phone-04-ancestors.jpg", "Spirit nights at the Ancestor Altar"),
-           ("mac", "/img/shots/aztlan-isle/mac-02-village.jpg", "Farm, fish, carve stone and trade"),
-           ("phone", "/img/shots/aztlan-isle/phone-03-palace.jpg", "Crown your island")],
     features=[
       ("From campfire to empire", "Clear forest, quarry stone, plant beans, squash and maize, and watch your village grow into a city of stepped pyramids, markets, fountains and gardens."),
       ("A living village", "Islanders farm, fish, carve stone, marry and raise children. They gather round bonfires at night and run for shelter when a jaguar prowls or a storm rolls in."),
@@ -125,12 +113,6 @@ APPS = [
       "Six spatial scenes and eight colourways, ready the moment you open it",
       "Optional head tracking with the built-in camera: never recorded or uploaded",
     ],
-    shots=[("mac", "/img/shots/vanta-spatial/galaxy.jpg", "Galaxy: a deep, quiet starfield"),
-           ("mac", "/img/shots/vanta-spatial/orbs.jpg", "Orbs: a room of floating spheres"),
-           ("mac", "/img/shots/vanta-spatial/tunnel.jpg", "Tunnel, with the Flow effect"),
-           ("mac", "/img/shots/vanta-spatial/picker.jpg", "Six scenes and eight colourways"),
-           ("mac", "/img/shots/vanta-spatial/library.jpg", "Any photo, now spatial"),
-           ("mac", "/img/shots/vanta-spatial/home.jpg", "Switch everything from one window")],
     features=[
       ("Head tracking", "Move your head and the scene moves with you, with true 3D parallax. Works with your Mac's built-in camera or any webcam, and runs entirely on your Mac."),
       ("Spatial scenes", "Galaxy, Orbs, Tunnel, Rings, Grid Room and Pins, in eight colourways including Time of Day, which follows the sun. Add Flow or Breathe for gentle motion."),
@@ -139,7 +121,6 @@ APPS = [
       ("Feels built in", "A different photo on every display, menu bar controls, Shortcuts actions and Focus filters. It pauses on battery or in Low Power Mode."),
       ("Private by design", "Your photos and camera never leave your Mac. No accounts, no tracking, no analytics. Prefer no camera? Follow your pointer or let it drift."),
     ],
-    demo="vanta",
     faq=[
       ("When is it out?", "VANTA Spatial is finishing up for the Mac App Store. This page will have the download link the day it's out."),
       ("How much will it cost?", "Every feature, including head tracking, is free for 7 days. The trial doesn't renew or charge you. After that, keep it forever with a single one-time purchase. There's no subscription."),
@@ -161,12 +142,6 @@ APPS = [
       "Add your logo or a photo, and tune speed, size and glow",
       "Export a seamless video, Live Photo or still image",
     ],
-    shots=[("phone", "/img/shots/alyve-wall/phone-1.jpg", "Twelve living styles"),
-           ("mac", "/img/shots/alyve-wall/mac-1.jpg", "Sized for every Mac, up to 5K"),
-           ("phone", "/img/shots/alyve-wall/phone-2.jpg", "Mix up to five colours"),
-           ("mac", "/img/shots/alyve-wall/mac-2.jpg", "Every style is drawn live"),
-           ("phone", "/img/shots/alyve-wall/phone-3.jpg", "Add your logo or a photo"),
-           ("mac", "/img/shots/alyve-wall/mac-3.jpg", "Loops from 5 to 30 seconds, with no jump")],
     features=[
       ("Twelve living styles", "Gradient, Aurora, Lava Lamp, Bokeh, Starfield, Rain, Snow, Dots, Fireflies, Clouds, Petals and Ripples. Every one is drawn live, so you see exactly what you'll get."),
       ("Your colours", "Mix up to five colours, start from a hand-picked palette, or tap Surprise Me for something new."),
@@ -175,7 +150,6 @@ APPS = [
       ("Sized for your display", "Export MP4 video for MacBook Air, MacBook Pro, QHD, 4K and 5K displays, plus iPhone sizes and Live Photos."),
       ("One purchase", "Premium removes the watermark and adds full-resolution Mac and iPhone sizes, 60 fps video and Full HD Live Photos. No subscription."),
     ],
-    demo="alyve",
     faq=[
       ("Is ALYVE WALL free?", "Yes, to try. Free exports are 720p with a small watermark. Premium is a single one-off purchase, not a subscription, shared across your Mac, iPhone and iPad."),
       ("How do I use the wallpaper on my Mac?", "Export an MP4 sized for your display, then use it with the wallpaper app of your choice."),
@@ -196,12 +170,6 @@ APPS = [
       "Every travel and venue expense, in six currencies",
       "Share a summary, image or PDF, never individual salaries",
     ],
-    shots=[("shot", "/img/shots/meetcost/01-home.jpg", ""),
-           ("shot", "/img/shots/meetcost/02-results.jpg", ""),
-           ("shot", "/img/shots/meetcost/03-timer.jpg", ""),
-           ("shot", "/img/shots/meetcost/04-people.jpg", ""),
-           ("shot", "/img/shots/meetcost/05-saving.jpg", ""),
-           ("shot", "/img/shots/meetcost/06-themes.jpg", "")],
     features=[
       ("True people cost", "Add the people, their salaries and working hours, the meeting length and preparation time. Employer on-costs are included."),
       ("Teams or face to face?", "Add any Teams licence cost and the face-to-face extras: travel time, mileage, fares, parking, rooms, venue hire and catering. Get a clear lower-cost answer."),
@@ -486,14 +454,79 @@ def home():
 """ + tail()
     return out
 
-# ---------------------------------------------------------------- app pages
+# ---------------------------------------------------------------- screenshots, told as a scroll-down tour
+# showcase: the big composition under the hero. tour: (device, image, title, text)
+SHOWCASE = {
+  "noir-market": ("fan", ["noir-market/08_call.jpg", "noir-market/01_title.jpg", "noir-market/04_travel.jpg"]),
+  "aztlan-isle": ("pair", ["aztlan-isle/mac-01-island.jpg", "aztlan-isle/phone-02-village.jpg"]),
+  "vanta-spatial": ("vanta", []),
+  "alyve-wall": ("alyve", ["alyve-wall/mac-1.jpg"]),
+  "meetcost": ("fan", ["meetcost/people.jpg", "meetcost/home.jpg", "meetcost/timer.jpg"]),
+}
+TOUR = {
+  "noir-market": [
+    ("phone", "noir-market/02_market.jpg", "Read the market", "Every city has its own cheap goods and its own big demand. Prices move every night, and big orders move the market against you."),
+    ("duo", "noir-market/duo-03_travel.jpg", "Unfold it.", "On iPhone Duo the game spreads across both screens: the map on one side, the routes and prices on the other."),
+    ("phone", "noir-market/05_noirnet.jpg", "Trust no one", "Every morning the NOIRNET wire comes through: price shocks, gossip, and intel that's true exactly half the time."),
+    ("phone", "noir-market/07_police.jpg", "Survive the streets", "Police stops, customs, debt collectors and gangs. Every encounter is a choice with visible odds: bribe, run, bargain, fight or go quietly."),
+    ("phone", "noir-market/06_meeting.jpg", "Make an enemy", "Undercut your rival and they hold a grudge. Push hard enough and they call a meeting in a car park. Only one of you walks away."),
+    ("phone", "noir-market/10_ending.jpg", "Choose your ending", "Retire to Spain, take over the city, leave the country or turn informant. Then read your case file and the verdict."),
+  ],
+  "aztlan-isle": [
+    ("duo", "aztlan-isle/duo-01-island.jpg", "A whole island to shape", "Raise hills, carve rivers, plant forests and flowers, and watch the island change through day and night, the seasons and the weather."),
+    ("phone", "aztlan-isle/phone-02-village.jpg", "A living village", "Every islander has a name, a home and a job. They farm, fish, carve stone, marry and raise children, and run for shelter when a storm rolls in."),
+    ("mac", "aztlan-isle/mac-03-palace.jpg", "Build something grand", "Grow wood-and-thatch huts into a city of stepped pyramids, markets and fountains, crowned by Tlatoani's Palace."),
+    ("phone", "aztlan-isle/phone-04-ancestors.jpg", "Honour the ancestors", "On spirit nights, the named ghosts of those you have lost return to walk among the paper flags and glowing candles."),
+  ],
+  "vanta-spatial": [
+    ("mac", "vanta-spatial/galaxy.jpg", "A window, not a wallpaper", "Open the app and you're looking out into a deep, quiet starfield. Lean and look around, and everything shifts exactly as a real window would."),
+    ("mac", "vanta-spatial/orbs.jpg", "Six spatial scenes", "Galaxy, Orbs, Tunnel, Rings, Grid Room and Pins, built for head tracking and ready the moment you open the app."),
+    ("mac", "vanta-spatial/picker.jpg", "Eight colourways", "Porcelain, Midnight, Neon, Sunset, Mint, Graphite, your own colours, or Time of Day, which follows the sun."),
+    ("mac", "vanta-spatial/library.jpg", "Any photo, now spatial", "Drop in a photo and VANTA Spatial works out its depth on your Mac, lifting the subject away from the background."),
+  ],
+  "alyve-wall": [
+    ("phone", "alyve-wall/phone-1.jpg", "Twelve living styles", "Aurora, Lava Lamp, Bokeh, Starfield, Fireflies and more. Every one is drawn live, so you see exactly what you'll get."),
+    ("mac", "alyve-wall/mac-2.jpg", "Sized for every Mac", "Export seamless MP4 loops for MacBook Air and Pro, QHD, 4K and 5K displays."),
+    ("phone", "alyve-wall/phone-2.jpg", "Your colours", "Mix up to five colours, start from a hand-picked palette, or tap Surprise Me for something new."),
+    ("phone", "alyve-wall/phone-3.jpg", "Your logo or a photo", "Drop in a transparent PNG and place it anywhere, or play the animation over a photo of your own."),
+    ("mac", "alyve-wall/mac-4.jpg", "Make it yours", "Fine-tune speed, amount, size and glow, add an LED dot-screen texture, and choose a loop from 5 to 30 seconds."),
+  ],
+  "meetcost": [
+    ("phone", "meetcost/people.jpg", "True people cost", "Add the people, their salaries and hours, the meeting length and preparation time. Employer on-costs are included."),
+    ("phone", "meetcost/results.jpg", "Teams or face to face?", "Add travel, mileage, rooms and catering against any Teams cost, and get a clear lower-cost answer."),
+    ("phone", "meetcost/saving.jpg", "See what you'd save", "The cost per attendee and per minute, and exactly how much the cheaper option saves."),
+    ("phone", "meetcost/timer.jpg", "A live cost timer", "With Pro, watch the cost tick up on screen, on your Lock Screen and in the Dynamic Island."),
+    ("phone", "meetcost/themes.jpg", "Six colour themes", "Each with a matching app icon."),
+  ],
+}
 
-def gallery(a):
-    figs = []
-    for i, (k, src, cap) in enumerate(a["shots"]):
-        alt = cap or f"{a['name']} screenshot {i + 1}"
-        figs.append(f"<figure>{frame(k, src, alt, lazy=i > 1)}" + (f"<figcaption>{e(cap)}</figcaption>" if cap else "") + "</figure>")
-    return '<div class="gallery" tabindex="0" aria-label="Screenshots, scroll sideways for more">' + "".join(figs) + "</div>"
+def showcase(a):
+    kind, imgs = SHOWCASE[a["slug"]]
+    im = [SHOT + i for i in imgs]
+    if kind == "fan":
+        inner = (f'<div class="fan-l">{frame("phone", im[0], "", lazy=False)}</div>'
+                 f'<div class="fan-c">{frame("phone", im[1], a["name"], lazy=False)}</div>'
+                 f'<div class="fan-r">{frame("phone", im[2], "", lazy=False)}</div>')
+    elif kind == "pair":
+        inner = f'<div class="pair-m">{frame("mac", im[0], a["name"] + " on the Mac", lazy=False)}</div><div class="pair-p">{frame("phone", im[1], a["name"] + " on iPhone", lazy=False)}</div>'
+    elif kind == "alyve":
+        inner = f'<div class="pair-m">{frame("mac", im[0], "ALYVE WALL on the Mac", lazy=False)}</div><div class="pair-p">{alyve_phone()}</div>'
+    else:
+        inner = f'<div class="solo-m">{vanta_mac()}</div>'
+    return f'<div class="showcase {kind}" data-scroll="show"><div class="show-glow" aria-hidden="true"></div><div class="rig">{inner}</div></div>'
+
+def tour(a):
+    out = []
+    for i, (k, src, title, text) in enumerate(TOUR[a["slug"]]):
+        flip = " flip" if i % 2 else ""
+        wide = " wide" if k != "phone" else ""
+        out.append(f"""        <article class="chapter{wide}{flip}" data-scroll>
+          <div class="ch-media"><div class="ch-glow" aria-hidden="true"></div><div class="dev">{frame(k, SHOT + src, title)}</div></div>
+          <div class="ch-text"><span class="ch-num">{i + 1:02d}</span><h3>{e(title)}</h3><p>{e(text)}</p></div>
+        </article>""")
+    return '<div class="tour">\n' + "\n".join(out) + "\n      </div>"
+
+# ---------------------------------------------------------------- app pages
 
 def app_page(a):
     kind = "Games" if a["kind"] == "game" else "Apps"
@@ -544,9 +577,11 @@ def app_page(a):
         <p class="price rise">{e(a['price'])}</p>
       </div>
 
-      <div class="gallery-wrap">
-        {gallery(a)}
-      </div>
+      {showcase(a)}
+
+      <section class="tour-sec" aria-label="A tour of {e(a['name'])}">
+{tour(a)}
+      </section>
 
 {demo}      <section aria-labelledby="feat-h">
         <p class="eyebrow">Features</p>

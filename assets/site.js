@@ -47,6 +47,33 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
+  // Scroll-linked motion: each [data-scroll] block gets --in (0 → 1 as it arrives, eased)
+  // and --p (0 → 1 as it travels up through the viewport). CSS does the rest.
+  var scrollers = Array.prototype.slice.call(document.querySelectorAll("[data-scroll]"));
+  if (scrollers.length && !reduce) {
+    var pending = false;
+    var update = function () {
+      pending = false;
+      var vh = window.innerHeight;
+      scrollers.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) return;
+        var show = el.dataset.scroll === "show";
+        var span = show ? vh * 0.55 : vh * 0.62;
+        var start = show ? vh * 0.95 : vh * 1.0;
+        var k = Math.min(1, Math.max(0, (start - r.top) / span));
+        k = 1 - Math.pow(1 - k, 3);
+        var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+        el.style.setProperty("--in", k.toFixed(4));
+        el.style.setProperty("--p", p.toFixed(4));
+      });
+    };
+    var request = function () { if (!pending) { pending = true; requestAnimationFrame(update); } };
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    update();
+  }
+
   // VANTA demo: layers shift with the pointer (or a drag), like leaning in front of a window.
   document.querySelectorAll(".vanta-demo").forEach(function (box) {
     var layers = Array.prototype.slice.call(box.querySelectorAll("[data-depth]"));
