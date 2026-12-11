@@ -24,7 +24,9 @@
       }, 7000);
     }
   </script>
+  <link rel="preload" href="fonts/Comfortaa.ttf" as="font" type="font/ttf" crossorigin />
   <style>
+    @font-face { font-family: "Comfortaa"; src: url("fonts/Comfortaa.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
     :root {
       color-scheme: dark;
       --bg: #07060b; --ink: #f6f4fb; --muted: #aaa5bd; --dim: #6f6a82;
@@ -47,8 +49,11 @@
     .topbar { position: sticky; top: 0; z-index: 10; background: rgba(7,6,11,.62); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6); border-bottom: 1px solid transparent; transition: border-color .2s; }
     .topbar.scrolled { border-bottom-color: var(--line); }
     .bar { width: min(100% - 40px, 1120px); margin: auto; display: flex; align-items: center; gap: 28px; height: 64px; padding-top: env(safe-area-inset-top); }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 17px/1 var(--display); letter-spacing: -.02em; }
-    .brand img { width: 30px; height: 30px; object-fit: contain; }
+    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; font: 700 21px/1 "Comfortaa", var(--display); letter-spacing: -.01em; }
+    .brand img { width: 32px; height: 32px; object-fit: contain; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+    .brand:hover img { transform: rotate(-8deg) scale(1.08); }
+    .brand .word { color: #fff; }
+    .brand .games { color: var(--red); }
     .nav { display: flex; gap: 26px; margin: 0 auto; }
     .nav a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color .15s; }
     .nav a:hover { color: var(--ink); }
@@ -124,8 +129,45 @@
     .rh-logo img.rh-games { width: 48.4%; }
     .page { transition: opacity .6s ease; }
 
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal { opacity: 0; transform: translateY(48px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
     .reveal.in { opacity: 1; transform: none; }
+    .apps .reveal:nth-child(2) { transition-delay: .08s; } .apps .reveal:nth-child(3) { transition-delay: .16s; }
+
+    /* Hero entrance: each line rises out of a blur, one after another. */
+    .rise { opacity: 0; filter: blur(10px); transform: translateY(24px); animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; animation-play-state: paused; }
+    .go .rise { animation-play-state: running; }
+    .rise:nth-child(2) { animation-delay: .12s; } .rise:nth-child(3) { animation-delay: .26s; } .rise:nth-child(4) { animation-delay: .4s; } .rise:nth-child(5) { animation-delay: .52s; } .rise:nth-child(6) { animation-delay: .9s; }
+    @keyframes rise { to { opacity: 1; filter: none; transform: none; } }
+
+    /* Gradient text slowly drifts. */
+    .grad { background-size: 200% 100%; animation: drift 8s ease-in-out infinite alternate; }
+    @keyframes drift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+    /* A shine sweeps across the gradient buttons every few seconds. */
+    .pill-btn { position: relative; overflow: hidden; }
+    .pill-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); transform: translateX(-120%); animation: sweep 4.5s ease-in-out 1.5s infinite; }
+    @keyframes sweep { 0% { transform: translateX(-120%); } 30%, 100% { transform: translateX(120%); } }
+
+    /* Scroll cue. */
+    .more { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 54px; color: var(--dim); font-size: 13px; text-decoration: none; }
+    .more svg { width: 18px; height: 18px; animation: bob 1.8s ease-in-out infinite; }
+    .more:hover { color: var(--ink); }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+    /* Cards tilt towards the pointer, and a soft spotlight follows it. */
+    .app { transform-style: preserve-3d; will-change: transform; }
+    .app.tilting { transition: border-color .2s, transform .08s linear; }
+    .app::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.07), transparent 60%); }
+    .app:hover::after { opacity: 1; }
+    .app-icon { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+    .app:hover .app-icon { transform: translateZ(30px) scale(1.04); }
+
+    /* Closing call to action. */
+    .closing { text-align: center; padding: 90px 0 40px; position: relative; }
+    .closing .orb { position: absolute; left: 50%; top: 50%; width: 520px; height: 320px; translate: -50% -50%; background: radial-gradient(closest-side, rgba(198,47,221,.28), transparent); filter: blur(20px); animation: breathe 6s ease-in-out infinite; z-index: -1; }
+    @keyframes breathe { 0%, 100% { opacity: .55; scale: .92; } 50% { opacity: 1; scale: 1.06; } }
+    .closing img { width: 74px; height: 74px; object-fit: contain; animation: float 5s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
 
     @media (max-width: 860px) {
       .apps { grid-template-columns: 1fr; }
@@ -143,6 +185,8 @@
       .intro-splash { display: none !important; } .splash-pending .page { opacity: 1; }
       .reveal { opacity: 1; transform: none; transition: none; }
       .app, .pill-btn, .store { transition: none; }
+      .rise { opacity: 1; filter: none; transform: none; animation: none; }
+      .grad, .pill-btn::after, .more svg, .closing .orb, .closing img { animation: none; }
       html { scroll-behavior: auto; }
     }
   </style>
@@ -170,7 +214,7 @@
   <div class="page">
     <header class="topbar">
       <div class="bar">
-        <a class="brand" href="/" aria-label="Redhead Games home"><img src="/redhead-logo/images/brain.webp" alt="" />Redhead Games</a>
+        <a class="brand" href="/" aria-label="Redhead Games home"><img src="/redhead-logo/images/brain.webp" alt="" /><span class="word">redhead</span><span class="games">games</span></a>
         <nav class="nav" aria-label="Main">
           <a href="#games">Games</a>
           <a href="#apps">Apps</a>
@@ -182,15 +226,16 @@
     </header>
 
     <main>
-      <div class="hero">
-        <a class="badge" href="#noir-market"><b>New</b>Noir Market 1.3 is out, now on iPad</a>
-        <h1>Games with character.<br /><span class="grad">Apps that earn their place.</span></h1>
-        <p class="lede">Redhead Games is an independent studio by Ryan Mullen, making games you can get lost in and apps that solve one thing beautifully, for iPhone, iPad and Mac.</p>
-        <div class="cta">
+      <div class="hero" id="top">
+        <a class="badge rise" href="#noir-market"><b>New</b>Noir Market 1.3: now on iPad and iPhone Duo</a>
+        <h1 class="rise">Games with character.<br /><span class="grad">Apps that earn their place.</span></h1>
+        <p class="lede rise">Redhead Games is an independent studio by Ryan Mullen, making games you can get lost in and apps that solve one thing beautifully, for iPhone, iPad and Mac.</p>
+        <div class="cta rise">
           <a class="pill-btn big" href="#games">Explore the games</a>
           <a class="ghost-btn" href="#apps">See the apps</a>
         </div>
-        <p class="fine">No ads. No tracking. No accounts.</p>
+        <p class="fine rise">No ads. No tracking. No accounts.</p>
+        <a class="more rise" href="#games">Learn more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
       </div>
 
       <section id="games" aria-labelledby="games-h">
@@ -203,9 +248,10 @@
               <img class="app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9e/a6/18/9ea61880-a0f1-ab31-983e-1924bc36f7d4/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg" alt="" width="84" height="84" />
               <div><h3>Noir Market</h3><p class="tagline">Trade smart. Play dirty. Come out on top.</p></div>
             </div>
-            <ul class="chips"><li class="hot">New in 1.3</li><li>iPhone</li><li>iPad</li><li>Free to play</li></ul>
+            <ul class="chips"><li class="hot">New in 1.3</li><li>iPhone</li><li>iPad</li><li class="hot">iPhone Duo</li><li>Free to play</li></ul>
             <p class="desc">A dark, darkly funny trading and strategy game set in a fictional criminal underworld across the UK and Ireland. Buy low, sell high and stay one step ahead of the police, the loan sharks and a rival who never forgets. How much can you be worth when the thirty days are up?</p>
             <ul class="points">
+              <li><b>Built for iPhone Duo:</b> unfold it for a two-pane market, with prices on one side and the street on the other</li>
               <li>Now on iPad, with a two-column layout built for the big screen</li>
               <li>A named rival who holds a grudge, and a showdown in a car park</li>
               <li>Daily Challenge twists: the same new rule for everyone, every day</li>
@@ -239,14 +285,14 @@
           <article class="app reveal" style="--tint: rgba(139,92,246,.22)">
             <div class="app-head">
               <img class="app-icon" src="img/vanta-icon.png" alt="" width="84" height="84" loading="lazy" />
-              <div><h3>VANTA Spatial</h3><p class="tagline">Head-tracked 3D wallpapers for your Mac.</p></div>
+              <div><h3>VANTA Spatial</h3><p class="tagline">Spatial wallpaper for your Mac.</p></div>
             </div>
-            <ul class="chips"><li class="soon">Coming soon</li><li>Mac</li></ul>
-            <p class="desc">The spatial wallpaper your Mac should have come with, and it follows your head. Lean left and you see around the mountain; lean in and the scene opens up. No headset, no glasses, just the camera already built into your Mac.</p>
+            <ul class="chips"><li class="soon">Coming soon</li><li>Mac</li><li>Head tracking</li></ul>
+            <p class="desc">The spatial effect from the iPhone Lock Screen, brought to your Mac desktop. Your photos and scenes gain real depth, with the subject lifted away from the background and drifting gently over it. Then turn on head tracking and your desktop becomes a window: lean left to see around the mountain, lean in and the scene opens up.</p>
             <ul class="points">
-              <li>True 3D parallax from head tracking, all on your Mac</li>
-              <li>Six spatial scenes and eight colourways</li>
-              <li>Turn any photo into a 3D scene</li>
+              <li>Turns any photo into a spatial wallpaper, worked out on your Mac</li>
+              <li>Six spatial scenes and eight colourways, ready the moment you open it</li>
+              <li>Optional head tracking with the built-in camera: never recorded or uploaded</li>
             </ul>
             <div class="actions"><span class="coming">Coming soon to the Mac App Store</span></div>
           </article>
@@ -304,6 +350,13 @@
           <span class="arrow" aria-hidden="true">→</span>
         </a>
       </section>
+      <div class="closing reveal">
+        <div class="orb" aria-hidden="true"></div>
+        <img src="/redhead-logo/images/brain.webp" alt="" />
+        <h2>Small studio. <span class="grad">Big ideas.</span></h2>
+        <p class="sub">Questions, ideas or a bug to report? Every message gets read.</p>
+        <div class="cta"><a class="pill-btn big" href="/noir-market/support.html">Get in touch</a></div>
+      </div>
     </main>
 
     <footer>
@@ -312,6 +365,6 @@
     </footer>
   </div>
   <script src="redhead-logo/redhead-logo.js?v=1" defer></script>
-  <script src="waves.js?v=1" defer></script>
+  <script src="waves.js?v=2" defer></script>
 </body>
 </html>

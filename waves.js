@@ -9,6 +9,33 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // Hero lines rise in once the logo splash has gone.
+  var hero = document.querySelector(".hero");
+  var root = document.documentElement;
+  function startHero() { if (hero) hero.classList.add("go"); }
+  if (!root.classList.contains("splash-pending")) startHero();
+  else new MutationObserver(function (_, mo) {
+    if (!root.classList.contains("splash-pending") || root.classList.contains("splash-revealing")) { startHero(); mo.disconnect(); }
+  }).observe(root, { attributes: true, attributeFilter: ["class"] });
+
+  // Cards lean towards the pointer, with a spotlight that follows it.
+  if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".app").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.classList.add("tilting");
+        card.style.setProperty("--mx", (x * 100) + "%");
+        card.style.setProperty("--my", (y * 100) + "%");
+        card.style.transform = "perspective(1100px) rotateX(" + ((0.5 - y) * 5) + "deg) rotateY(" + ((x - 0.5) * 6) + "deg) translateY(-2px)";
+      });
+      card.addEventListener("pointerleave", function () {
+        card.classList.remove("tilting");
+        card.style.transform = "";
+      });
+    });
+  }
+
   // Cards fade up as they arrive.
   var items = document.querySelectorAll(".reveal");
   if (reduce || !("IntersectionObserver" in window)) {
