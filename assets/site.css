@@ -391,3 +391,36 @@ footer a:hover { color: var(--ink); }
 .stage.icon-stage .icon-show { width: 170px; }
 @keyframes icon-float { 50% { transform: translateY(-10px) rotate(-1.5deg); } }
 @media (prefers-reduced-motion: reduce) { .icon-show { animation: none; } }
+
+/* iPad: thin black border and slim edge, screen at the screenshot's own 3:4 shape. */
+.ipad { --iw: var(--w, 420px); position: relative; flex: 0 0 auto; width: var(--iw); padding: calc(var(--iw) * .028); border-radius: calc(var(--iw) * .06); background: #000;
+  box-shadow: 0 0 0 calc(var(--iw) * .006) #3a3838, 0 0 0 calc(var(--iw) * .006 + 1px) rgba(255,255,255,.26), 0 40px 70px -30px rgba(0,0,0,.95); }
+.ipad > img { display: block; width: 100%; height: auto; aspect-ratio: 1032 / 1376; border-radius: calc(var(--iw) * .035); }
+.ch-media .ipad { --w: min(100%, 470px); margin: 0 auto; }
+@media (max-width: 860px) { .ch-media .ipad { --w: min(86vw, 420px); } }
+
+/* ThinkSync's opening, played over its week screen, the same way the app opens. */
+@font-face { font-family: "Geist ThinkSync"; src: url("/fonts/geist-thinksync.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+.ts-splash { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4.5cqw; background: #0d0f0e; font-family: "Geist ThinkSync", var(--display); opacity: 0; }
+.ts-lock { display: flex; align-items: flex-end; }
+.ts-mark { display: flex; flex-direction: column; gap: 1.5cqw; width: 9.45cqw; margin-bottom: 1.2cqw; }
+.ts-mark i { display: block; position: relative; overflow: hidden; height: 2.35cqw; width: calc(100% - var(--n) * 21%); border-radius: .55cqw; background: rgba(255,255,255,.14); }
+.ts-mark b { position: absolute; inset: 0; background: #d7f990; transform: scaleX(0); transform-origin: 0 50%; }
+.ts-name { display: flex; align-items: baseline; overflow: hidden; max-width: 0; margin-left: 0; color: #fff; font-size: 12.9cqw; font-weight: 600; letter-spacing: -.62cqw; line-height: 1.1; opacity: 0; }
+.ts-name span, .ts-name em { display: inline-block; }
+.ts-name span { transform: translateX(-100%); }
+.ts-name em { font-style: normal; color: #d7f990; transform-origin: 50% 100%; transform: scale(.01); }
+.ts-splash p { margin: 0; color: rgba(235,235,245,.6); font-size: 4.73cqw; letter-spacing: .05cqw; opacity: 0; }
+.thinksync-live.ts-on .ts-splash { animation: ts-splash 10s linear forwards; }
+.thinksync-live.ts-on .ts-mark b { animation: ts-fill .38s ease-in-out forwards; animation-delay: calc(.2s + var(--n, 0) * .52s); }
+.thinksync-live.ts-on .ts-mark i:nth-child(1) b { --n: 0; } .thinksync-live.ts-on .ts-mark i:nth-child(2) b { --n: 1; } .thinksync-live.ts-on .ts-mark i:nth-child(3) b { --n: 2; }
+.thinksync-live.ts-on .ts-name { animation: ts-open .55s cubic-bezier(.3,1.25,.5,1) 1.92s forwards; }
+.thinksync-live.ts-on .ts-name span { animation: ts-slide .55s cubic-bezier(.3,1.25,.5,1) 1.92s forwards; }
+.thinksync-live.ts-on .ts-name em { animation: ts-dot .9s linear 2.37s forwards; }
+.thinksync-live.ts-on .ts-splash p { animation: ts-tag .28s ease-out 2.55s forwards; }
+@keyframes ts-splash { 0%, 35.5% { opacity: 1; transform: none; } 38.7%, 100% { opacity: 0; transform: scale(1.06); } }
+@keyframes ts-fill { to { transform: scaleX(1); } }
+@keyframes ts-open { from { max-width: 0; margin-left: 0; opacity: 0; } to { max-width: 80cqw; margin-left: 4.5cqw; opacity: 1; } }
+@keyframes ts-slide { to { transform: none; } }
+@keyframes ts-dot { 0% { transform: scale(.01) rotate(0); } 14% { transform: scale(1.15) rotate(-24deg); } 30% { transform: scale(1) rotate(18deg); } 46% { transform: rotate(-11deg); } 62% { transform: rotate(6deg); } 76% { transform: rotate(-2deg); } 100% { transform: rotate(0); } }
+@keyframes ts-tag { from { opacity: 0; transform: translateY(1.5cqw); } to { opacity: 1; transform: none; } }

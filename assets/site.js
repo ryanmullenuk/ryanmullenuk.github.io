@@ -418,3 +418,17 @@
   }
   if (short.length) { tick(); setInterval(tick, 15000); }
 })();
+
+/* ThinkSync: replay the opening over the week screen every ten seconds while it's on screen. */
+(function () {
+  "use strict";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".thinksync-live").forEach(function (el) {
+    var timer = 0;
+    function play() { el.classList.remove("ts-on"); void el.offsetWidth; el.classList.add("ts-on"); }
+    new IntersectionObserver(function (es) {
+      clearInterval(timer);
+      if (es[0].isIntersecting) { play(); timer = setInterval(play, 10500); }
+    }, { threshold: 0.3 }).observe(el);
+  });
+})();
