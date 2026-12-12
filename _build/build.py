@@ -8,7 +8,7 @@ Edit the APPS data, then rebuild and commit the generated HTML.
 import html, math, os, random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "6"  # cache-buster for site.css / site.js
+V = "7"  # cache-buster for site.css / site.js
 EMAIL = "ryanmullenuk@yahoo.co.uk"
 e = html.escape
 
@@ -264,7 +264,9 @@ def frame(kind, src, alt="", lazy=True, w=None):
     if kind == "phone":
         return f'<div class="phone"><img src="{src}" alt="{alt}" width="603" height="1311"{ld} /></div>'
     if kind == "duo":
-        return f'<div class="duo"><img src="{src}" alt="{alt}" width="1200" height="844"{ld} /></div>'
+        # Two panels on a hinge; the one screenshot runs across both screens.
+        half = lambda side, a: f'<div class="half {side}"><div class="bez"><div class="view"><img src="{src}" alt="{a}" width="1200" height="844"{ld} /></div></div></div>'
+        return f'<div class="duo">{half("l", alt)}{half("r", "")}</div>'
     if kind == "mac":
         return f'<div class="mac"><div class="lid"><img src="{src}" alt="{alt}" width="1200" height="750"{ld} /></div><div class="base"></div></div>'
     return f'<img class="shot" src="{src}" alt="{alt}" width="506" height="1100"{ld} />'
