@@ -8,7 +8,7 @@ Edit the APPS data, then rebuild and commit the generated HTML.
 import html, math, os, random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "4"  # cache-buster for site.css / site.js
+V = "5"  # cache-buster for site.css / site.js
 EMAIL = "ryanmullenuk@yahoo.co.uk"
 e = html.escape
 

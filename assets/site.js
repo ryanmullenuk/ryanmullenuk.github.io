@@ -156,11 +156,11 @@
   function draw() {
     ctx.clearRect(0, 0, w, h);
     var grad = ctx.createLinearGradient(0, 0, w, 0);
-    grad.addColorStop(0, "rgba(139,92,246,0)");
-    grad.addColorStop(0.18, "rgba(139,92,246,0.55)");
-    grad.addColorStop(0.55, "rgba(198,47,221,0.6)");
-    grad.addColorStop(0.85, "rgba(255,72,81,0.55)");
-    grad.addColorStop(1, "rgba(255,72,81,0)");
+    grad.addColorStop(0, "rgba(168,6,15,0)");
+    grad.addColorStop(0.18, "rgba(168,6,15,0.6)");
+    grad.addColorStop(0.55, "rgba(232,20,28,0.6)");
+    grad.addColorStop(0.85, "rgba(255,43,43,0.55)");
+    grad.addColorStop(1, "rgba(255,43,43,0)");
     ctx.strokeStyle = grad;
     var mid = h * 0.52;
     var amp = Math.min(140, h * 0.16);
