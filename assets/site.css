@@ -129,7 +129,7 @@ h2 { margin: 0 auto 14px; max-width: 760px; text-align: center; font: 700 clamp(
 .mac .lid > img, .mac .lid > .screen { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 1%; background: #000; }
 .mac .base { height: 0; padding-bottom: 3.2%; margin: 0 -6%; border-radius: 0 0 40% 40% / 0 0 100% 100%; background: linear-gradient(180deg, #4a4747, #1e1d1d); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
 .mac .base::before { content: ""; display: block; width: 16%; height: 0; padding-bottom: 1.1%; margin: 0 auto; border-radius: 0 0 8px 8px; background: #161515; }
-/* iPhone Duo: two titanium panels on a hinge, opened slightly like a book, thin black bezels. */
+/* iPhone Duo (inner display 2853 x 2007, hinge down the middle): two titanium panels on a hinge, opened slightly like a book, thin black bezels. */
 .duo { --m: clamp(3px, .6vw, 8px); --k: clamp(3px, .55vw, 7px); --r: clamp(16px, 3vw, 42px);
   position: relative; flex: 0 0 auto; width: var(--w, 100%); display: flex; gap: 0; perspective: 1500px; filter: drop-shadow(0 40px 46px rgba(0,0,0,.75)); }
 .duo .half { position: relative; flex: 1 1 0; min-width: 0; padding: var(--m);
@@ -140,7 +140,7 @@ h2 { margin: 0 auto 14px; max-width: 760px; text-align: center; font: 700 clamp(
 .duo .bez { height: 100%; padding: var(--k); background: #000; }
 .duo .l .bez { border-radius: calc(var(--r) - var(--m)) 2px 2px calc(var(--r) - var(--m)); padding-right: 1px; }
 .duo .r .bez { border-radius: 2px calc(var(--r) - var(--m)) calc(var(--r) - var(--m)) 2px; padding-left: 1px; }
-.duo .view { position: relative; overflow: hidden; aspect-ratio: 800 / 1125; background: #000; }
+.duo .view { position: relative; overflow: hidden; aspect-ratio: 1426.5 / 2007; background: #000; }
 .duo .l .view { border-radius: calc(var(--r) - var(--m) - var(--k)) 0 0 calc(var(--r) - var(--m) - var(--k)); }
 .duo .r .view { border-radius: 0 calc(var(--r) - var(--m) - var(--k)) calc(var(--r) - var(--m) - var(--k)) 0; }
 .duo .view img { display: block; width: 200%; max-width: none; height: 100%; object-fit: cover; }

@@ -8,7 +8,7 @@ Edit the APPS data, then rebuild and commit the generated HTML.
 import html, math, os, random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "7"  # cache-buster for site.css / site.js
+V = "8"  # cache-buster for site.css / site.js
 EMAIL = "ryanmullenuk@yahoo.co.uk"
 e = html.escape
 
@@ -265,7 +265,7 @@ def frame(kind, src, alt="", lazy=True, w=None):
         return f'<div class="phone"><img src="{src}" alt="{alt}" width="603" height="1311"{ld} /></div>'
     if kind == "duo":
         # Two panels on a hinge; the one screenshot runs across both screens.
-        half = lambda side, a: f'<div class="half {side}"><div class="bez"><div class="view"><img src="{src}" alt="{a}" width="1200" height="844"{ld} /></div></div></div>'
+        half = lambda side, a: f'<div class="half {side}"><div class="bez"><div class="view"><img src="{src}" alt="{a}" width="1712" height="1204"{ld} /></div></div></div>'
         return f'<div class="duo">{half("l", alt)}{half("r", "")}</div>'
     if kind == "mac":
         return f'<div class="mac"><div class="lid"><img src="{src}" alt="{alt}" width="1200" height="750"{ld} /></div><div class="base"></div></div>'
@@ -470,14 +470,14 @@ TOUR = {
   "noir-market": [
     ("phone", "noir-market/02_market.jpg", "Read the market", "Every city has its own cheap goods and its own big demand. Prices move every night, and big orders move the market against you."),
     ("duo", "noir-market/duo-03_travel.jpg", "Unfold it.", "On iPhone Duo the game spreads across both screens: the map on one side, the routes and prices on the other."),
-    ("phone", "noir-market/05_noirnet.jpg", "Trust no one", "Every morning the NOIRNET wire comes through: price shocks, gossip, and intel that's true exactly half the time."),
+    ("duo", "noir-market/duo-04_noirnet.jpg", "Trust no one", "Every morning the NOIRNET wire comes through: price shocks, gossip, and intel that's true exactly half the time."),
     ("phone", "noir-market/07_police.jpg", "Survive the streets", "Police stops, customs, debt collectors and gangs. Every encounter is a choice with visible odds: bribe, run, bargain, fight or go quietly."),
     ("phone", "noir-market/06_meeting.jpg", "Make an enemy", "Undercut your rival and they hold a grudge. Push hard enough and they call a meeting in a car park. Only one of you walks away."),
     ("phone", "noir-market/10_ending.jpg", "Choose your ending", "Retire to Spain, take over the city, leave the country or turn informant. Then read your case file and the verdict."),
   ],
   "aztlan-isle": [
     ("duo", "aztlan-isle/duo-01-island.jpg", "A whole island to shape", "Raise hills, carve rivers, plant forests and flowers, and watch the island change through day and night, the seasons and the weather."),
-    ("phone", "aztlan-isle/phone-02-village.jpg", "A living village", "Every islander has a name, a home and a job. They farm, fish, carve stone, marry and raise children, and run for shelter when a storm rolls in."),
+    ("duo", "aztlan-isle/duo-02-village.jpg", "A living village", "Every islander has a name, a home and a job. They farm, fish, carve stone, marry and raise children, and run for shelter when a storm rolls in."),
     ("mac", "aztlan-isle/mac-03-palace.jpg", "Build something grand", "Grow wood-and-thatch huts into a city of stepped pyramids, markets and fountains, crowned by Tlatoani's Palace."),
     ("phone", "aztlan-isle/phone-04-ancestors.jpg", "Honour the ancestors", "On spirit nights, the named ghosts of those you have lost return to walk among the paper flags and glowing candles."),
   ],
