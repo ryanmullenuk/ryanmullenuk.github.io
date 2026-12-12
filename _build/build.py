@@ -8,7 +8,7 @@ Edit the APPS data, then rebuild and commit the generated HTML.
 import html, math, os, random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "8"  # cache-buster for site.css / site.js
+V = "9"  # cache-buster for site.css / site.js
 EMAIL = "ryanmullenuk@yahoo.co.uk"
 e = html.escape
 
@@ -263,10 +263,6 @@ def frame(kind, src, alt="", lazy=True, w=None):
     alt = e(alt)
     if kind == "phone":
         return f'<div class="phone"><img src="{src}" alt="{alt}" width="603" height="1311"{ld} /></div>'
-    if kind == "duo":
-        # Two panels on a hinge; the one screenshot runs across both screens.
-        half = lambda side, a: f'<div class="half {side}"><div class="bez"><div class="view"><img src="{src}" alt="{a}" width="1712" height="1204"{ld} /></div></div></div>'
-        return f'<div class="duo">{half("l", alt)}{half("r", "")}</div>'
     if kind == "mac":
         return f'<div class="mac"><div class="lid"><img src="{src}" alt="{alt}" width="1200" height="750"{ld} /></div><div class="base"></div></div>'
     return f'<img class="shot" src="{src}" alt="{alt}" width="506" height="1100"{ld} />'
@@ -310,19 +306,59 @@ def alyve_phone(width=None):
     style = f' style="--w:{width}"' if width else ""
     return f"""<div class="phone"{style}><div class="screen alyve-demo" role="img" aria-label="An animated wallpaper of glowing colours drifting behind a Lock Screen clock"><canvas></canvas><div class="lock" data-clock><small>Thursday 11 December</small><b>9:41</b></div></div></div>"""
 
+# ---------------------------------------------------------------- live screens
+# The real title and timer screens, brought to life the way they move in the apps.
+
+def lids(fig):
+    # One islander: the face box (fractions of the artwork) and each eye (fractions of the head box).
+    (x, y, w, h, head), eyes = fig
+    out = "".join(f'<i style="left:{(ex - ew * .85) * 100:.2f}%;top:{(ey - eh * .85) * head * 100:.2f}%;width:{ew * 170:.2f}%;height:{eh * 1.7 * head * 100:.2f}%;background:{skin}"></i>' for ex, ey, ew, eh, skin in eyes)
+    return f'<span class="az-fig" style="left:{x * 100:.2f}%;top:{y * 100:.2f}%;width:{w * 100:.2f}%;height:{h * 100:.2f}%">{out}</span>'
+
+AZ_FIGS = [
+  ((0.44, 0.48, 0.3306, 0.3346, 0.1254 / 0.3346), [(0.4875, 0.6573, 0.032, 0.0517, "#f88411"), (0.6352, 0.6401, 0.0285, 0.0603, "#fb8e1f")]),
+  ((0.1659, 0.5135, 0.3106, 0.3049, 0.1259 / 0.3049), [(0.6402, 0.6288, 0.0341, 0.0515, "#fd890c"), (0.7898, 0.6094, 0.0303, 0.0472, "#fc8f0d")]),
+]
+
+def live(which, alt=""):
+    if which == "noir":
+        inner = ('<img src="/img/live/noir-title.jpg" alt="" width="644" height="1400" />'
+                 '<canvas class="snow"></canvas><i class="nl nl-noir"></i><i class="nl nl-market"></i><i class="nl nl-e"></i>')
+        label = "Noir Market's title screen: the neon sign flickers as powder falls"
+    elif which == "aztlan":
+        inner = ('<img src="/img/live/aztlan-title.webp" alt="" width="850" height="1850" />'
+                 '<span class="az-shine"><b></b></span>' + "".join(lids(f) for f in AZ_FIGS) + '<canvas class="pollen"></canvas>')
+        label = "Aztlan Isle's title screen: golden pollen drifts and the two islanders blink"
+    else:  # meetcost
+        inner = ('<img src="/img/live/meetcost-timer.jpg" alt="" width="644" height="1400" />'
+                 '<b class="mc-el" data-mc="el">00:24:47</b><b class="mc-cost" data-mc="cost">£675.86</b>')
+        label = "MeetCost's live timer counting up the cost of a meeting"
+    return f'<div class="phone"><div class="screen live {which}-live" role="img" aria-label="{e(alt or label)}">{inner}</div></div>'
+
+def alyve_mac():
+    return ('<div class="mac"><div class="lid"><div class="screen alyve-mac" role="img" aria-label="An animated aurora wallpaper filling a Mac desktop">'
+            '<canvas></canvas><div class="mbar"><span>&#63743;</span><b>Finder</b><span>File</span><span>Edit</span><span>View</span><em data-clock-short>Mon 9:41</em></div><div class="dock"></div>'
+            '</div></div><div class="base"></div></div>')
+
+def device(kind, src, alt="", lazy=True):
+    if src.startswith("live:"):
+        return live(src[5:])
+    if src == "alyve-mac":
+        return alyve_mac()
+    return frame(kind, src if src.startswith("/") else SHOT + src, alt, lazy)
+
 def card_stage(a):
     s = a["slug"]
     if s == "noir-market":
-        return f'<div class="stage noir" aria-hidden="true">{frame("duo", "/img/shots/noir-market/duo-02_market.jpg")}{frame("phone", "/img/shots/noir-market/05_noirnet.jpg")}</div>'
+        return f'<div class="stage trio"><div class="t-l" aria-hidden="true">{frame("phone", "/img/shots/noir-market/05_noirnet.jpg")}</div><div class="t-c">{live("noir")}</div><div class="t-r" aria-hidden="true">{frame("phone", "/img/shots/noir-market/02_market.jpg")}</div></div>'
     if s == "aztlan-isle":
-        return f'<div class="stage pair" aria-hidden="true">{frame("mac", "/img/shots/aztlan-isle/mac-03-palace.jpg")}{frame("phone", "/img/shots/aztlan-isle/phone-02-village.jpg")}</div>'
+        return f'<div class="stage pair">{frame("mac", "/img/shots/aztlan-isle/mac-03-palace.jpg")}{live("aztlan")}</div>'
     if s == "vanta-spatial":
         return f'<div class="stage solo">{vanta_mac()}</div>'
     if s == "alyve-wall":
-        return f'<div class="stage pair">{frame("mac", "/img/shots/alyve-wall/mac-1.jpg", "ALYVE WALL on the Mac")}<div class="phone"><div class="screen alyve-demo" role="img" aria-label="An animated wallpaper drifting behind a Lock Screen clock"><canvas></canvas><div class="lock" data-clock><small>Thursday 11 December</small><b>9:41</b></div></div></div></div>'
+        return f'<div class="stage pair">{alyve_mac()}<div class="phone"><div class="screen alyve-demo" role="img" aria-label="An animated wallpaper drifting behind a Lock Screen clock"><canvas></canvas><div class="lock" data-clock><small>Thursday 11 December</small><b>9:41</b></div></div></div></div>'
     if s == "meetcost":
-        img = frame("shot", "/img/shots/meetcost/02-results.jpg", "MeetCost comparing Teams and face-to-face costs").replace("<img", '<img style="--w:200px"', 1)
-        return f'<div class="stage solo">{img}</div>'
+        return f'<div class="stage trio"><div class="t-l" aria-hidden="true">{frame("phone", "/img/shots/meetcost/people.jpg")}</div><div class="t-c">{live("meetcost")}</div><div class="t-r" aria-hidden="true">{frame("phone", "/img/shots/meetcost/results.jpg")}</div></div>'
     return ""
 
 # ---------------------------------------------------------------- home page
@@ -460,25 +496,24 @@ def home():
 # ---------------------------------------------------------------- screenshots, told as a scroll-down tour
 # showcase: the big composition under the hero. tour: (device, image, title, text)
 SHOWCASE = {
-  "noir-market": ("fan", ["noir-market/08_call.jpg", "noir-market/01_title.jpg", "noir-market/04_travel.jpg"]),
-  "aztlan-isle": ("pair", ["aztlan-isle/mac-01-island.jpg", "aztlan-isle/phone-02-village.jpg"]),
+  "noir-market": ("fan", ["noir-market/08_call.jpg", "live:noir", "noir-market/04_travel.jpg"]),
+  "aztlan-isle": ("pair", ["aztlan-isle/mac-03-palace.jpg", "live:aztlan"]),
   "vanta-spatial": ("vanta", []),
-  "alyve-wall": ("alyve", ["alyve-wall/mac-1.jpg"]),
-  "meetcost": ("fan", ["meetcost/people.jpg", "meetcost/home.jpg", "meetcost/timer.jpg"]),
+  "alyve-wall": ("alyve", ["alyve-mac"]),
+  "meetcost": ("fan", ["meetcost/people.jpg", "live:meetcost", "meetcost/home.jpg"]),
 }
 TOUR = {
   "noir-market": [
     ("phone", "noir-market/02_market.jpg", "Read the market", "Every city has its own cheap goods and its own big demand. Prices move every night, and big orders move the market against you."),
-    ("duo", "noir-market/duo-03_travel.jpg", "Unfold it.", "On iPhone Duo the game spreads across both screens: the map on one side, the routes and prices on the other."),
-    ("duo", "noir-market/duo-04_noirnet.jpg", "Trust no one", "Every morning the NOIRNET wire comes through: price shocks, gossip, and intel that's true exactly half the time."),
+    ("phone", "noir-market/05_noirnet.jpg", "Trust no one", "Every morning the NOIRNET wire comes through: price shocks, gossip, and intel that's true exactly half the time."),
     ("phone", "noir-market/07_police.jpg", "Survive the streets", "Police stops, customs, debt collectors and gangs. Every encounter is a choice with visible odds: bribe, run, bargain, fight or go quietly."),
     ("phone", "noir-market/06_meeting.jpg", "Make an enemy", "Undercut your rival and they hold a grudge. Push hard enough and they call a meeting in a car park. Only one of you walks away."),
     ("phone", "noir-market/10_ending.jpg", "Choose your ending", "Retire to Spain, take over the city, leave the country or turn informant. Then read your case file and the verdict."),
   ],
   "aztlan-isle": [
-    ("duo", "aztlan-isle/duo-01-island.jpg", "A whole island to shape", "Raise hills, carve rivers, plant forests and flowers, and watch the island change through day and night, the seasons and the weather."),
-    ("duo", "aztlan-isle/duo-02-village.jpg", "A living village", "Every islander has a name, a home and a job. They farm, fish, carve stone, marry and raise children, and run for shelter when a storm rolls in."),
-    ("mac", "aztlan-isle/mac-03-palace.jpg", "Build something grand", "Grow wood-and-thatch huts into a city of stepped pyramids, markets and fountains, crowned by Tlatoani's Palace."),
+    ("mac", "aztlan-isle/mac-01-island.jpg", "A whole island to shape", "Raise hills, carve rivers, plant forests and flowers, and watch the island change through day and night, the seasons and the weather."),
+    ("phone", "aztlan-isle/phone-02-village.jpg", "A living village", "Every islander has a name, a home and a job. They farm, fish, carve stone, marry and raise children, and run for shelter when a storm rolls in."),
+    ("phone", "aztlan-isle/phone-03-palace.jpg", "Build something grand", "Grow wood-and-thatch huts into a city of stepped pyramids, markets and fountains, crowned by Tlatoani's Palace."),
     ("phone", "aztlan-isle/phone-04-ancestors.jpg", "Honour the ancestors", "On spirit nights, the named ghosts of those you have lost return to walk among the paper flags and glowing candles."),
   ],
   "vanta-spatial": [
@@ -498,22 +533,21 @@ TOUR = {
     ("phone", "meetcost/people.jpg", "True people cost", "Add the people, their salaries and hours, the meeting length and preparation time. Employer on-costs are included."),
     ("phone", "meetcost/results.jpg", "Teams or face to face?", "Add travel, mileage, rooms and catering against any Teams cost, and get a clear lower-cost answer."),
     ("phone", "meetcost/saving.jpg", "See what you'd save", "The cost per attendee and per minute, and exactly how much the cheaper option saves."),
-    ("phone", "meetcost/timer.jpg", "A live cost timer", "With Pro, watch the cost tick up on screen, on your Lock Screen and in the Dynamic Island."),
+    ("phone", "live:meetcost", "A live cost timer", "With Pro, watch the cost tick up on screen, on your Lock Screen and in the Dynamic Island."),
     ("phone", "meetcost/themes.jpg", "Six colour themes", "Each with a matching app icon."),
   ],
 }
 
 def showcase(a):
-    kind, imgs = SHOWCASE[a["slug"]]
-    im = [SHOT + i for i in imgs]
+    kind, im = SHOWCASE[a["slug"]]
     if kind == "fan":
-        inner = (f'<div class="fan-l">{frame("phone", im[0], "", lazy=False)}</div>'
-                 f'<div class="fan-c">{frame("phone", im[1], a["name"], lazy=False)}</div>'
-                 f'<div class="fan-r">{frame("phone", im[2], "", lazy=False)}</div>')
+        inner = (f'<div class="fan-l" aria-hidden="true">{device("phone", im[0], "", lazy=False)}</div>'
+                 f'<div class="fan-c">{device("phone", im[1], a["name"], lazy=False)}</div>'
+                 f'<div class="fan-r" aria-hidden="true">{device("phone", im[2], "", lazy=False)}</div>')
     elif kind == "pair":
-        inner = f'<div class="pair-m">{frame("mac", im[0], a["name"] + " on the Mac", lazy=False)}</div><div class="pair-p">{frame("phone", im[1], a["name"] + " on iPhone", lazy=False)}</div>'
+        inner = f'<div class="pair-m">{device("mac", im[0], a["name"] + " on the Mac", lazy=False)}</div><div class="pair-p">{device("phone", im[1], a["name"] + " on iPhone", lazy=False)}</div>'
     elif kind == "alyve":
-        inner = f'<div class="pair-m">{frame("mac", im[0], "ALYVE WALL on the Mac", lazy=False)}</div><div class="pair-p">{alyve_phone()}</div>'
+        inner = f'<div class="pair-m">{alyve_mac()}</div><div class="pair-p">{alyve_phone()}</div>'
     else:
         inner = f'<div class="solo-m">{vanta_mac()}</div>'
     return f'<div class="showcase {kind}" data-scroll="show"><div class="show-glow" aria-hidden="true"></div><div class="rig">{inner}</div></div>'
@@ -524,7 +558,7 @@ def tour(a):
         flip = " flip" if i % 2 else ""
         wide = " wide" if k != "phone" else ""
         out.append(f"""        <article class="chapter{wide}{flip}" data-scroll>
-          <div class="ch-media"><div class="ch-glow" aria-hidden="true"></div><div class="dev">{frame(k, SHOT + src, title)}</div></div>
+          <div class="ch-media"><div class="ch-glow" aria-hidden="true"></div><div class="dev">{device(k, src, title)}</div></div>
           <div class="ch-text"><span class="ch-num">{i + 1:02d}</span><h3>{e(title)}</h3><p>{e(text)}</p></div>
         </article>""")
     return '<div class="tour">\n' + "\n".join(out) + "\n      </div>"
