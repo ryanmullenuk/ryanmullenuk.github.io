@@ -8,7 +8,7 @@ Edit the APPS data, then rebuild and commit the generated HTML.
 import html, math, os, random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "9"  # cache-buster for site.css / site.js
+V = "10"  # cache-buster for site.css / site.js
 EMAIL = "ryanmullenuk@yahoo.co.uk"
 e = html.escape
 
@@ -186,6 +186,35 @@ APPS = [
     ],
     support="/support/#meetcost", privacy="/apps/meetcost/privacy/",
   ),
+  dict(
+    slug="thinksync", kind="app", path="/apps/thinksync/", name="ThinkSync",
+    icon="/img/thinksync-icon.jpg", tint="rgba(214,245,150,.42)", card_tint="rgba(214,245,150,.14)",
+    tagline="Less to remember.",
+    store=None, badges=[], coming="Coming soon to the App Store",
+    chips=[("soon", "Coming soon"), ("", "iPhone"), ("", "iPad")],
+    price="Coming soon to the App Store. Free to use. ThinkSync Pro is £1.99 a month, £14.99 a year or £24.99 once.",
+    desc="A calm weekly planner. Seven days, stacked like cards. Tap a day to open it, plan it in seconds, and fold it away. No dashboards. No streaks. No noise. Just your week.",
+    points=[
+      "All seven days on one screen, with tasks added in plain English",
+      "Shake or speak to catch a thought, then Tidy them one card at a time",
+      "Private thoughts behind Face ID, encrypted on your device",
+    ],
+    features=[
+      ("Your week, at a glance", "All seven days on one screen, today highlighted. Type “call Sam tomorrow at 3pm” and it lands in the right place. Drag tasks between days, swipe to tick them off or push them to tomorrow."),
+      ("Empty your head", "Thoughts holds everything that doesn't have a day yet. Shake your iPhone, or tap the mic and just speak, to catch one before it's gone."),
+      ("Tidy", "Your thoughts are dealt out one card at a time. Swipe right to give a thought a day, left to let it go. Sorting them takes a minute."),
+      ("Start and end well", "A gentle morning planner picks three things that matter today, a finished day folds shut with a small celebration, and a weekly recap shows how your week came together."),
+      ("Private thoughts", "Hold the brain button for two seconds to open a private space, locked with Face ID and a passcode or passphrase. Encrypted on your device, never synced, never in search or widgets."),
+      ("Made to feel good", "Thoughtful haptics and fluid, bouncy motion, light and dark, nine colours, and iCloud sync between your iPhone and iPad."),
+    ],
+    faq=[
+      ("When is it out?", "ThinkSync is finishing up for the App Store. This page will have the download link the day it's out."),
+      ("What's free and what's Pro?", "Planning your week, Thoughts, Tidy, search, iCloud sync and backups are always free. Pro adds private thoughts, the month view, week templates, flexible repeats, timed reminders, daily notes, calendar events, Apple Reminders, widgets, focus sessions, Siri and Shortcuts, and eight extra colours with matching app icons."),
+      ("How much is Pro?", "£1.99 a month, £14.99 a year, or £24.99 once for lifetime access. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period."),
+      ("Do I need an account?", "No. There are no accounts, ads or tracking. Your plans stay on your device and in your own iCloud."),
+    ],
+    support="/support/#thinksync", privacy="/apps/thinksync/privacy/",
+  ),
 ]
 BY = {a["slug"]: a for a in APPS}
 
@@ -252,7 +281,7 @@ def badge(kind, url, name):
 
 def badges(a):
     if not a["store"]:
-        return '<span class="coming">Coming soon to the Mac App Store</span>'
+        return f'<span class="coming">{e(a.get("coming", "Coming soon to the Mac App Store"))}</span>'
     return "".join(badge(k, a["store"], a["name"]) for k in a["badges"])
 
 def chips(a):
@@ -357,6 +386,8 @@ def card_stage(a):
         return f'<div class="stage solo">{vanta_mac()}</div>'
     if s == "alyve-wall":
         return f'<div class="stage pair">{alyve_mac()}<div class="phone"><div class="screen alyve-demo" role="img" aria-label="An animated wallpaper drifting behind a Lock Screen clock"><canvas></canvas><div class="lock" data-clock><small>Thursday 11 December</small><b>9:41</b></div></div></div></div>'
+    if s == "thinksync":
+        return f'<div class="stage icon-stage" aria-hidden="true"><div class="icon-show"><img src="{a["icon"]}" alt="" width="512" height="512" /></div></div>'
     if s == "meetcost":
         return f'<div class="stage trio"><div class="t-l" aria-hidden="true">{frame("phone", "/img/shots/meetcost/people.jpg")}</div><div class="t-c">{live("meetcost")}</div><div class="t-r" aria-hidden="true">{frame("phone", "/img/shots/meetcost/results.jpg")}</div></div>'
     return ""
@@ -431,9 +462,9 @@ SPLASH_BODY = """<div id="intro-splash" class="intro-splash" aria-hidden="true">
 
 def home():
     g = [BY["noir-market"], BY["aztlan-isle"], BY["vanta-spatial"]]
-    ap = [BY["alyve-wall"], BY["meetcost"]]
+    ap = [BY["thinksync"], BY["alyve-wall"], BY["meetcost"]]
     out = head("Redhead Games — Independent apps & games",
-               "Independent apps and games from Redhead Games: Noir Market, Aztlan Isle, ALYVE WALL, MeetCost and VANTA Spatial for iPhone, iPad and Mac.",
+               "Independent apps and games from Redhead Games: Noir Market, Aztlan Isle, ThinkSync, ALYVE WALL, MeetCost and VANTA Spatial for iPhone, iPad and Mac.",
                "/", SPLASH_HEAD)
     out += "<body>\n" + SPLASH_BODY + """  <canvas id="waves" aria-hidden="true"></canvas>
   <div class="glow" aria-hidden="true"></div>
@@ -466,7 +497,7 @@ def home():
         <h2 id="apps-h">Small tools, done properly.</h2>
         <p class="sub">Each one does a single job well, looks good doing it, and never asks for an account.</p>
         <div class="apps">
-""" + app_card(ap[0]) + app_card(ap[1]) + """        </div>
+""" + app_card(ap[0], True) + app_card(ap[1]) + app_card(ap[2]) + """        </div>
       </section>
 
       <section id="play" aria-labelledby="play-h">
@@ -501,6 +532,7 @@ SHOWCASE = {
   "vanta-spatial": ("vanta", []),
   "alyve-wall": ("alyve", ["alyve-mac"]),
   "meetcost": ("fan", ["meetcost/people.jpg", "live:meetcost", "meetcost/home.jpg"]),
+  "thinksync": ("icon", []),
 }
 TOUR = {
   "noir-market": [
@@ -548,12 +580,17 @@ def showcase(a):
         inner = f'<div class="pair-m">{device("mac", im[0], a["name"] + " on the Mac", lazy=False)}</div><div class="pair-p">{device("phone", im[1], a["name"] + " on iPhone", lazy=False)}</div>'
     elif kind == "alyve":
         inner = f'<div class="pair-m">{alyve_mac()}</div><div class="pair-p">{alyve_phone()}</div>'
+    elif kind == "icon":
+        # Until screenshots arrive: the icon, large, floating in its own light.
+        inner = f'<div class="icon-show"><img src="{a["icon"]}" alt="" width="512" height="512" /></div>'
     else:
         inner = f'<div class="solo-m">{vanta_mac()}</div>'
     return f'<div class="showcase {kind}" data-scroll="show"><div class="show-glow" aria-hidden="true"></div><div class="rig">{inner}</div></div>'
 
 def tour(a):
     out = []
+    if not TOUR.get(a["slug"]):
+        return ""
     for i, (k, src, title, text) in enumerate(TOUR[a["slug"]]):
         flip = " flip" if i % 2 else ""
         wide = " wide" if k != "phone" else ""
@@ -561,7 +598,8 @@ def tour(a):
           <div class="ch-media"><div class="ch-glow" aria-hidden="true"></div><div class="dev">{device(k, src, title)}</div></div>
           <div class="ch-text"><span class="ch-num">{i + 1:02d}</span><h3>{e(title)}</h3><p>{e(text)}</p></div>
         </article>""")
-    return '<div class="tour">\n' + "\n".join(out) + "\n      </div>"
+    return (f'      <section class="tour-sec" aria-label="A tour of {e(a["name"])}">\n<div class="tour">\n' + "\n".join(out)
+            + "\n      </div>\n      </section>\n")
 
 # ---------------------------------------------------------------- app pages
 
@@ -616,10 +654,7 @@ def app_page(a):
 
       {showcase(a)}
 
-      <section class="tour-sec" aria-label="A tour of {e(a['name'])}">
 {tour(a)}
-      </section>
-
 {demo}      <section aria-labelledby="feat-h">
         <p class="eyebrow">Features</p>
         <h2 id="feat-h">{e(a['tagline'])}</h2>
@@ -691,7 +726,7 @@ def support():
         <h3>Restore a purchase on a new device</h3>
         <p>Sign in with the Apple Account you bought it with, open the app and choose Restore Purchases. One-off purchases in Noir Market, Aztlan Isle, ALYVE WALL and VANTA Spatial come back free of charge.</p>
         <h3>Cancel a subscription</h3>
-        <p>MeetCost Pro is the only subscription. Cancel it at any time in Settings, then your name, then Subscriptions, at least 24 hours before it renews.</p>
+        <p>MeetCost Pro and ThinkSync Pro are subscriptions (ThinkSync Pro also comes as a one-off lifetime purchase). Cancel at any time in Settings, then your name, then Subscriptions, at least 24 hours before it renews.</p>
         <h3>Ask for a refund</h3>
         <p>Apple handles every payment, so refunds go through Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. Redhead Games never sees your payment details.</p>
 
@@ -703,6 +738,15 @@ def support():
         <h3>Something isn't adding up</h3>
         <p>Email us with the figures you entered (leave out real salaries) and what you expected to see. You can also open an issue on <a href="https://github.com/ryanmullenuk/meeting-cost/issues">GitHub</a>, but remember GitHub issues are public.</p>
         <p><a href="/apps/meetcost/privacy/">MeetCost privacy policy</a></p>
+
+        <h2 id="thinksync">ThinkSync</h2>
+        <h3>Syncing between iPhone and iPad</h3>
+        <p>ThinkSync syncs through your own iCloud. Make sure you're signed in to the same Apple Account on both devices and iCloud is turned on for ThinkSync in Settings.</p>
+        <h3>Private thoughts</h3>
+        <p>Hold the brain button for two seconds, then let go, to open them. They're encrypted on this device only and never sync, so there is no way to recover them if you forget your passcode and Face ID isn't set up. If your Pro subscription lapses you can still open and read the ones you've saved.</p>
+        <h3>Restore ThinkSync Pro</h3>
+        <p>Open Settings in ThinkSync, then ThinkSync Pro, and choose Restore Purchases.</p>
+        <p><a href="/apps/thinksync/privacy/">ThinkSync privacy policy</a></p>
 
         <h2 id="vanta-spatial">VANTA Spatial</h2>
         <h3>Getting started</h3>
@@ -716,7 +760,7 @@ def support():
         <h3>A photo looks flat</h3>
         <p>Photos with a clear foreground subject give the strongest 3D effect. iPhone Portrait photos use their own captured depth.</p>
         <p><a href="/apps/vanta-spatial/privacy/">VANTA Spatial privacy policy</a></p>"""
-    return doc_page("Support", "Get help with Noir Market, Aztlan Isle, VANTA Spatial, ALYVE WALL and MeetCost.", "/support/", body, "support")
+    return doc_page("Support", "Get help with Noir Market, Aztlan Isle, VANTA Spatial, ThinkSync, ALYVE WALL and MeetCost.", "/support/", body, "support")
 
 def privacy_hub():
     rows = app_rows(lambda a: f'<a href="{a["privacy"]}">Privacy policy</a>')
@@ -771,6 +815,26 @@ def vanta_privacy():
         <p><a href="/apps/vanta-spatial/">Back to VANTA Spatial</a></p>"""
     return doc_page("VANTA Spatial privacy policy", "How VANTA Spatial handles your photos and camera.", "/apps/vanta-spatial/privacy/", body)
 
+def thinksync_privacy():
+    secs = [
+      ("Your plans stay yours", "Tasks, thoughts, notes and settings are stored on your iPhone or iPad. ThinkSync does not send them to us or to any server we operate."),
+      ("iCloud sync", "If iCloud is on, your plans sync between your devices through your own private iCloud account using Apple's CloudKit. We cannot access this data. You can turn iCloud off for ThinkSync in your device settings."),
+      ("Private thoughts", "Private thoughts are encrypted on your device with a key kept in your device's Keychain. They never sync, never appear in search and never show in widgets."),
+      ("Voice and Siri", "When you speak a thought, Apple's speech recognition turns it into text, on your device where possible. If you use Siri or Shortcuts, Apple handles that request. We never receive your recordings."),
+      ("Calendar, Reminders and notifications", "If you allow it, ThinkSync reads your calendar events and Apple Reminders on your device to show them alongside your plans, and schedules reminders as local notifications. None of this leaves your device."),
+      ("Shared items", "Text, links and photos you share into ThinkSync from other apps are stored in the app on your device."),
+      ("Purchases", "ThinkSync Pro is processed by Apple. We never see your payment details. Apple tells the app only whether Pro is active."),
+      ("No tracking or advertising", "No accounts, no advertising, no analytics and no third-party SDKs. ThinkSync does not use advertising identifiers."),
+      ("Your rights and contact", f"Your data stays on your device and in your own iCloud, so you can view, change or delete it at any time, or delete the app. Questions about this notice can be sent to {EMAIL}. You may also complain to the Information Commissioner's Office (ico.org.uk)."),
+    ]
+    body = """        <p class="eyebrow" style="text-align:left">ThinkSync</p>
+        <h1>Privacy policy</h1>
+        <p class="meta">Applies to the ThinkSync app for iPhone and iPad. Last updated 12 December 2026.</p>
+        <p class="lede">ThinkSync does not collect, store, sell or share any personal data.</p>
+""" + "\n".join(f"        <h2>{e(h)}</h2>\n        <p>{e(t)}</p>" for h, t in secs) + """
+        <p><a href="/apps/thinksync/">Back to ThinkSync</a></p>"""
+    return doc_page("ThinkSync privacy policy", "How the ThinkSync app handles your information.", "/apps/thinksync/privacy/", body)
+
 def redirect(to):
     return f'<!doctype html><meta charset="utf-8"><title>Redhead Games</title><meta name="robots" content="noindex"><link rel="canonical" href="https://redhead.games{to}"><meta http-equiv="refresh" content="0; url={to}"><a href="{to}">Redhead Games</a>\n'
 
@@ -791,5 +855,6 @@ if __name__ == "__main__":
     write("/privacy/", privacy_hub())
     write("/apps/meetcost/privacy/", meetcost_privacy())
     write("/apps/vanta-spatial/privacy/", vanta_privacy())
+    write("/apps/thinksync/privacy/", thinksync_privacy())
     write("/games/", redirect("/#games"))
     write("/apps/", redirect("/#apps"))

@@ -381,3 +381,13 @@ footer a:hover { color: var(--ink); }
 .alyve-mac .mbar em { margin-left: auto; font-style: normal; }
 .alyve-mac .dock { position: absolute; left: 50%; bottom: 1.4cqw; translate: -50% 0; width: 42%; height: 5.4cqw; border-radius: 1.6cqw; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 @media (prefers-reduced-motion: reduce) { .az-shine b, .az-fig i { animation: none; } }
+
+/* An app whose screenshots are still to come: its icon, large, floating in its own light. */
+.icon-show { position: relative; width: clamp(150px, 22vw, 260px); margin: 0 auto; animation: icon-float 7s ease-in-out infinite; }
+.icon-show::before { content: ""; position: absolute; inset: -45%; z-index: -1; background: radial-gradient(closest-side, var(--tint, rgba(214,245,150,.3)), transparent 70%); filter: blur(12px); }
+.icon-show img { display: block; width: 100%; height: auto; border-radius: 22.5%; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 40px 70px -30px rgba(0,0,0,.95); }
+.showcase.icon .rig { display: flex; justify-content: center; padding: 40px 0 20px; }
+.stage.icon-stage { min-height: 300px; align-items: center; }
+.stage.icon-stage .icon-show { width: 170px; }
+@keyframes icon-float { 50% { transform: translateY(-10px) rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .icon-show { animation: none; } }
