@@ -8,7 +8,7 @@ Edit the APPS data, then rebuild and commit the generated HTML.
 import html, math, os, random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "5"  # cache-buster for site.css / site.js
+V = "6"  # cache-buster for site.css / site.js
 EMAIL = "ryanmullenuk@yahoo.co.uk"
 e = html.escape
 
@@ -403,6 +403,7 @@ def home():
 """ + topbar() + """
     <main id="main">
       <div class="hero" id="top">
+        <div class="hero-brain rise" aria-hidden="true"><div class="float"><img src="/redhead-logo/images/brain.webp" alt="" width="597" height="630" /><span class="shine"></span></div></div>
         <a class="badge rise" href="#aztlan-isle"><b>New</b>Aztlan Isle is out on iPhone, iPad and Mac</a>
         <h1 class="rise">Games with character.<br /><span class="grad">Apps that earn their place.</span></h1>
         <p class="lede rise">Redhead Games is an independent studio by Ryan Mullen, making games you can get lost in and apps that solve one thing beautifully, for iPhone, iPad and Mac.</p>
