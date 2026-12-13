@@ -8,7 +8,7 @@ Edit the APPS data, then rebuild and commit the generated HTML.
 import html, math, os, random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "11"  # cache-buster for site.css / site.js
+V = "12"  # cache-buster for site.css / site.js
 EMAIL = "ryanmullenuk@yahoo.co.uk"
 e = html.escape
 
@@ -252,21 +252,31 @@ def head(title, desc, path, extra_head="", og_image="https://redhead.games/img/l
 {extra_head}</head>
 """
 
-def topbar(current=""):
+NOIR_STORE = "https://apps.apple.com/app/id6810855609"
+
+def topbar(current="", side=""):
+    """side: "games" or "apps" sets the section label and the button on the right."""
     def nav(href, label, key):
         cur = ' aria-current="page"' if key == current else ""
         return f'<a href="{href}"{cur}>{label}</a>'
+    if side == "apps":
+        ts = BY["thinksync"]
+        cta = (f'<a class="pill-btn top" href="{ts["store"]}">Get ThinkSync</a>' if ts["store"]
+               else '<a class="pill-btn top" href="/apps/thinksync/">ThinkSync · Coming soon</a>')
+        tag = '<a class="side-tag" href="/#apps">Apps</a>'
+    else:
+        cta = f'<a class="pill-btn top" href="{NOIR_STORE}">Get Noir Market 1.3</a>'
+        tag = '<a class="side-tag" href="/#games">Games</a>' if side == "games" else ""
     return f"""    <a class="skip" href="#main">Skip to content</a>
     <header class="topbar">
       <div class="bar">
-        <a class="brand" href="/" aria-label="Redhead Games home"><img src="/redhead-logo/images/brain.webp" alt="" width="32" height="32" /><span class="word">redhead</span><span class="games">games</span></a>
+        <a class="brand" href="/" aria-label="Redhead Games home"><img src="/redhead-logo/images/brain.webp" alt="" width="32" height="32" /><span class="word">redhead</span><span class="games">games</span></a>{tag}
         <nav class="nav" aria-label="Main">
           {nav("/#games", "Games", "games")}
           {nav("/#apps", "Apps", "apps")}
-          {nav("/#play", "Play online", "play")}
           {nav("/support/", "Support", "support")}
         </nav>
-        <a class="pill-btn top" href="https://apps.apple.com/app/id6810855609">Get Noir Market 1.3</a>
+        {cta}
       </div>
     </header>
 """
@@ -477,56 +487,69 @@ SPLASH_BODY = """<div id="intro-splash" class="intro-splash" aria-hidden="true">
 </div>
 """
 
+def door(side, lead, rest, eyebrow, title, text, button):
+    icons = "".join(f'<a href="{x["path"]}" title="{e(x["name"])}"><img src="{x["icon"]}" alt="{e(x["name"])}" width="44" height="44" loading="lazy" /></a>' for x in rest)
+    return f"""          <div class="door {side} reveal" style="--tint: {lead['card_tint']}">
+            <p class="door-eyebrow">{eyebrow}</p>
+            <h2>{title}</h2>
+            <p class="door-text">{text}</p>
+            <a class="door-lead" href="#{lead['slug']}"><img src="{lead['icon']}" alt="" width="72" height="72" /><span><small>{'Lead game' if side == 'games' else 'Lead app'}</small><strong>{e(lead['name'])}</strong><em>{e(lead['tagline'])}</em></span></a>
+            <div class="door-foot"><span class="door-more">Also {icons}</span><a class="{'pill-btn' if side == 'games' else 'calm-btn'}" href="#{side}">{button}</a></div>
+          </div>
+"""
+
 def home():
-    g = [BY["noir-market"], BY["aztlan-isle"], BY["vanta-spatial"]]
-    ap = [BY["thinksync"], BY["alyve-wall"], BY["meetcost"]]
-    out = head("Redhead Games — Independent apps & games",
-               "Independent apps and games from Redhead Games: Noir Market, Aztlan Isle, ThinkSync, ALYVE WALL, MeetCost and VANTA Spatial for iPhone, iPad and Mac.",
+    noir, aztlan = BY["noir-market"], BY["aztlan-isle"]
+    ts, rest = BY["thinksync"], [BY["vanta-spatial"], BY["alyve-wall"], BY["meetcost"]]
+    out = head("Redhead Games — Games with character, apps that earn their place",
+               "Redhead Games makes games and apps for iPhone, iPad and Mac. Games: Noir Market and Aztlan Isle. Apps: ThinkSync, VANTA Spatial, ALYVE WALL and MeetCost.",
                "/", SPLASH_HEAD)
     out += "<body>\n" + SPLASH_BODY + """  <canvas id="waves" aria-hidden="true"></canvas>
   <div class="glow" aria-hidden="true"></div>
   <div class="page">
 """ + topbar() + """
     <main id="main">
-      <div class="hero" id="top">
+      <div class="hero home-hero" id="top">
         <div class="hero-brain rise" aria-hidden="true"><div class="float"><img src="/redhead-logo/images/brain.webp" alt="" width="597" height="630" /><span class="shine"></span></div></div>
-        <a class="badge rise" href="#aztlan-isle"><b>New</b>Aztlan Isle is out on iPhone, iPad and Mac</a>
         <h1 class="rise">Games with character.<br /><span class="grad">Apps that earn their place.</span></h1>
-        <p class="lede rise">Redhead Games is an independent studio by Ryan Mullen, making games you can get lost in and apps that solve one thing beautifully, for iPhone, iPad and Mac.</p>
-        <div class="cta rise">
-          <a class="pill-btn big" href="#games">Explore the games</a>
-          <a class="ghost-btn" href="#apps">See the apps</a>
-        </div>
-        <p class="fine rise">No ads. No tracking. No accounts.</p>
-        <a class="more rise" href="#games">Learn more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+        <p class="lede rise">An independent studio by Ryan Mullen, making two kinds of thing for iPhone, iPad and Mac. Pick a side.</p>
+      </div>
+      <div class="doors">
+""" + door("games", noir, [aztlan], "Games", "Worlds to get lost in.",
+           "Darkly funny, beautifully made, and built to be played for hours.", "Explore the games") \
+    + door("apps", ts, rest, "Apps by Redhead Games", "Less to remember.",
+           "Calm, focused tools that each do one job well. No accounts, ever.", "See the apps") + """      </div>
+      <p class="fine center reveal">No ads. No tracking. No accounts.</p>
+
+      <div class="zone zone-games" id="games">
+        <section aria-labelledby="games-h">
+          <p class="eyebrow">Games</p>
+          <h2 id="games-h">Worlds to get lost in.</h2>
+          <p class="sub">Led by Noir Market, a darkly funny trading game, with Aztlan Isle's peaceful island civilisation alongside.</p>
+          <div class="apps">
+""" + app_card(noir, True) + app_card(aztlan) + """            <a class="app play-card reveal" href="/aztlan-isle/" id="play">
+              <p class="eyebrow">Play online</p>
+              <img src="/img/aztlan-icon.jpg" alt="" width="96" height="96" loading="lazy" />
+              <h3>Aztlan Isle in your browser</h3>
+              <p class="desc">Early builds and experiments, before they reach the App Store. Password required.</p>
+              <span class="textlink">Play now →</span>
+            </a>
+          </div>
+        </section>
       </div>
 
-      <section id="games" aria-labelledby="games-h">
-        <p class="eyebrow">Games</p>
-        <h2 id="games-h">Worlds to get lost in.</h2>
-        <p class="sub">A darkly funny underworld and a peaceful island civilisation. Very different moods, same obsession with detail.</p>
-        <div class="apps">
-""" + app_card(g[0], True) + app_card(g[1]) + app_card(g[2]) + """        </div>
-      </section>
+      <div class="zone zone-apps" id="apps">
+        <section aria-labelledby="apps-h">
+          <p class="eyebrow">Apps by Redhead Games</p>
+          <h2 id="apps-h">Small tools, done properly.</h2>
+          <p class="sub">Led by ThinkSync, a calm weekly planner. Each one does a single job well, looks good doing it, and never asks for an account.</p>
+          <div class="apps">
+""" + app_card(ts, True) + """          </div>
+          <div class="apps three">
+""" + "".join(app_card(x) for x in rest) + """          </div>
+        </section>
+      </div>
 
-      <section id="apps" aria-labelledby="apps-h">
-        <p class="eyebrow">Apps</p>
-        <h2 id="apps-h">Small tools, done properly.</h2>
-        <p class="sub">Each one does a single job well, looks good doing it, and never asks for an account.</p>
-        <div class="apps">
-""" + app_card(ap[0], True) + app_card(ap[1]) + app_card(ap[2]) + """        </div>
-      </section>
-
-      <section id="play" aria-labelledby="play-h">
-        <p class="eyebrow">Play online</p>
-        <h2 id="play-h">Right in your browser.</h2>
-        <p class="sub">Early builds and experiments, before they reach the App Store.</p>
-        <a class="play reveal" href="/aztlan-isle/">
-          <img src="/img/aztlan-icon.jpg" alt="" width="64" height="64" loading="lazy" />
-          <div><strong>Aztlan Isle</strong><span>Play in the browser. Password required.</span></div>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-      </section>
       <div class="closing reveal">
         <div class="orb" aria-hidden="true"></div>
         <img src="/redhead-logo/images/brain.webp" alt="" width="74" height="74" />
@@ -632,7 +655,7 @@ def tour(a):
 # ---------------------------------------------------------------- app pages
 
 def app_page(a):
-    kind = "Games" if a["kind"] == "game" else "Apps"
+    kind = "Games" if a["kind"] == "game" else "Apps by Redhead Games"
     anchor = "games" if a["kind"] == "game" else "apps"
     feats = "".join(f'<div class="feature reveal"><span class="k" aria-hidden="true">{i + 1}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(a["features"]))
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(ans)}</p></details>" for q, ans in a["faq"])
@@ -662,13 +685,14 @@ def app_page(a):
         <div class="news reveal"><ul class="points">{items}</ul></div>
       </section>
 """
-    out = head(f"{a['name']} — {a['tagline']} | Redhead Games", a["desc"], a["path"],
+    studio = "Redhead Games" if a["kind"] == "game" else "Apps by Redhead Games"
+    out = head(f"{a['name']} — {a['tagline']} | {studio}", a["desc"], a["path"],
                og_image=f"https://redhead.games{a['icon']}")
-    out += f"""<body style="--glow1: {a['card_tint']}">
+    out += f"""<body class="mood-{anchor}" style="--glow1: {a['card_tint']}">
   <canvas id="waves" aria-hidden="true"></canvas>
   <div class="glow" aria-hidden="true"></div>
   <div class="page">
-{topbar(anchor)}
+{topbar(anchor, anchor)}
     <main id="main">
       <div class="app-hero hero" style="--tint: {a['tint']}">
         <p class="crumbs rise"><a href="/#{anchor}">{kind}</a></p>
