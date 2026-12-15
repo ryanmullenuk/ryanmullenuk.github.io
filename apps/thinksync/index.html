@@ -17,6 +17,9 @@
   <meta name="twitter:card" content="summary" />
   <link rel="preload" href="/fonts/comfortaa-wordmark.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/site.css?v=12" />
+<style>
+.pro-tour{width:min(1120px,calc(100% - 2rem));margin:clamp(2.5rem,7vw,7rem) auto;scroll-margin-top:6rem}.pro-tour>h2,.pro-tour>.eyebrow,.pro-sub{text-align:center}.pro-tour>h2{font-size:clamp(1.85rem,5vw,3.6rem);letter-spacing:-.045em;max-width:22ch;margin:.2em auto}.pro-sub{max-width:46ch;margin:.85em auto;color:#d7dfd6}.pro-jumps{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:1.7rem auto}.pro-jumps a{color:#e3f9a7;border:1px solid #576c4e;border-radius:99px;padding:.45em .8em;font-size:.84rem;text-decoration:none;background:#1c2c24}.pro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.pro-card{position:relative;display:grid;align-items:center;gap:1rem;min-width:0;margin:0;padding:clamp(1rem,2.1vw,1.6rem);border:1px solid #3f5548;border-radius:1.1rem;background:linear-gradient(145deg,#20342c,#151e1c);color:#f2f8f2;scroll-margin-top:6rem}.pro-card.has-shot{grid-template-columns:minmax(0,1fr) minmax(72px,25%)}.pro-card img{width:100%;height:auto;max-height:208px;object-fit:contain;display:block}.pro-card p{line-height:1.52;margin:.4em 0;color:#dce8df}.pro-card h3{font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.15;margin:.2em 0}.pro-card .pro-kicker{font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;color:#dcf7a5;font-weight:700}.pro-card .pro-hook{font-weight:700;color:#f9fff1}.pro-card-lead{min-height:12rem}.pro-card-lead:first-child{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;background:linear-gradient(145deg,#38334a,#202232);border-color:#655e78}.pro-mark{display:block;font-size:clamp(2rem,5vw,4rem);color:#dcc8f0}.pro-toolkit{margin:2.1rem 0 .8rem}.pro-tools{grid-template-columns:repeat(3,minmax(0,1fr))}.pro-tools .has-shot{grid-column:span 1}.pro-tools img{max-height:138px}.pro-free{margin:1.3rem 0 0;padding:1rem 1.2rem;border-left:3px solid #dcf7a5;background:#1c2c24;color:#e9f5e6}.pro-free a{color:#e3f9a7;text-decoration:underline}.pro-tour a:focus-visible{outline:2px solid #fff;outline-offset:3px}@media(max-width:850px){.pro-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.pro-grid{grid-template-columns:minmax(0,1fr)}.pro-card-lead{min-height:auto}.pro-card-lead:first-child{grid-column:auto}}
+</style>
 </head>
 <body class="mood-apps" style="--glow1: rgba(215,249,144,.14)">
   <canvas id="waves" aria-hidden="true"></canvas>
@@ -41,9 +44,9 @@
         <img class="big-icon rise" src="/img/thinksync-icon.jpg" alt="" width="128" height="128" />
         <h1 class="rise">ThinkSync</h1>
         <p class="lede rise">A calm weekly planner. Seven days, stacked like cards. Tap a day to open it, plan it in seconds, and fold it away. Catch every stray thought, sort them in a minute, and keep the private ones behind Face ID. No dashboards. No streaks. No noise.</p>
-        <div class="rise"><ul class="chips"><li class="soon">Coming soon</li><li>iPhone</li><li>iPad</li><li>Mac and iPhone Duo next</li></ul></div>
+        <div class="rise"><ul class="chips"><li class="soon">Coming soon</li><li>iPhone</li><li>iPad</li><li>Mac version planned</li></ul></div>
         <div class="cta rise"><span class="coming">Coming soon to the App Store</span></div>
-        <p class="price rise">Coming soon to the App Store for iPhone and iPad, with Mac and iPhone Duo to follow. Free to use. ThinkSync Pro is £1.99 a month, £14.99 a year or £24.99 once.</p>
+        <p class="price rise">Coming soon to the App Store for iPhone and iPad, with a Mac version planned. Free to use. ThinkSync Pro is £1.99 a month, £14.99 a year or £24.99 once.</p>
       </div>
 
       <div class="showcase fan" data-scroll="show"><div class="show-glow" aria-hidden="true"></div><div class="rig"><div class="fan-l" aria-hidden="true"><div class="phone"><img src="/img/shots/thinksync/phone-thoughts.jpg" alt="" width="603" height="1311" /></div></div><div class="fan-c"><div class="phone"><div class="screen live thinksync-live" role="img" aria-label="ThinkSync opening: three bars fill with colour, the name slides out and the full stop wobbles, then the week appears"><img src="/img/shots/thinksync/phone-week.jpg" alt="" width="644" height="1400" /><div class="ts-splash"><div class="ts-lock"><span class="ts-mark"><i style="--n:0"><b></b></i><i style="--n:1"><b></b></i><i style="--n:2"><b></b></i></span><span class="ts-name"><span>thinksync</span><em>.</em></span></div><p>Less to remember.</p></div></div></div></div><div class="fan-r" aria-hidden="true"><div class="phone"><img src="/img/shots/thinksync/phone-gifts.jpg" alt="" width="603" height="1311" /></div></div></div></div>
@@ -95,15 +98,78 @@
                 <div class="features"><div class="feature reveal"><span class="k" aria-hidden="true">1</span><h3>Your week, at a glance</h3><p>All seven days on one screen, today open. Type “call Sam tomorrow at 3pm” and it lands in the right place. Drag tasks between days, swipe to tick them off or push them to tomorrow.</p></div><div class="feature reveal"><span class="k" aria-hidden="true">2</span><h3>Empty your head</h3><p>Thoughts holds everything that doesn&#x27;t have a day yet. Shake your iPhone, or tap the mic and just speak, to catch one before it&#x27;s gone. Unfold turns a messy note into tidy tasks.</p></div><div class="feature reveal"><span class="k" aria-hidden="true">3</span><h3>Tidy</h3><p>Your thoughts are dealt out one card at a time: give it a day, keep it, or let it go. Sorting them takes a minute.</p></div><div class="feature reveal"><span class="k" aria-hidden="true">4</span><h3>Start and end well</h3><p>A gentle morning planner picks three things that matter today, a finished day folds shut with a small celebration, and a weekly recap shows how your week came together.</p></div><div class="feature reveal"><span class="k" aria-hidden="true">5</span><h3>Family</h3><p>Switch on parent mode for tonight&#x27;s bag, the school week, routines, holidays and notes for each child. Photograph a school letter and ThinkSync reads the dates out of it.</p></div><div class="feature reveal"><span class="k" aria-hidden="true">6</span><h3>Gift lists</h3><p>A list for each person with prices, links and a budget. Share a web page straight into someone&#x27;s list, swipe to mark it bought, and lock the lot with Face ID.</p></div><div class="feature reveal"><span class="k" aria-hidden="true">7</span><h3>Private thoughts</h3><p>Hold the brain button for two seconds to open a private space, locked with Face ID and a passcode or passphrase. Encrypted on your device, never synced, never in search or widgets.</p></div><div class="feature reveal"><span class="k" aria-hidden="true">8</span><h3>Everywhere you look</h3><p>Home and Lock Screen widgets, a Today Live Activity, Control Centre buttons, Siri and Shortcuts, calendar events and Apple Reminders, all in one calm place.</p></div><div class="feature reveal"><span class="k" aria-hidden="true">9</span><h3>Made to feel good</h3><p>Thoughtful haptics and fluid, bouncy motion, light and dark, nine colours with matching app icons, and iCloud sync between your iPhone and iPad.</p></div></div>
       </section>
 
+      <section class="pro-tour" id="thinksync-pro" aria-labelledby="pro-tour-title">
+        <p class="eyebrow">ThinkSync Pro · Feature tour</p>
+        <h2 id="pro-tour-title">School tomorrow. Gifts next month. A little time for you.</h2>
+        <p class="pro-sub">Keep the weekly planner simple when you want. Switch on the extra tools when you need them.</p>
+        <nav class="pro-jumps" aria-label="Jump to a Pro feature"><a href="#memento-mori">Memento Mori</a><a href="#school-planning">Family</a><a href="#school-letters">School letters</a><a href="#gift-lists">Gift Lists</a><a href="#private-thoughts">Private Thoughts</a><a href="#pro-toolkit">All Pro tools</a></nav>
+        <div class="pro-grid">          <article id="memento-mori" class="pro-card pro-card-lead">
+            <div><p class="pro-kicker">Perspective · Pro</p><h3>Memento Mori</h3><p class="pro-hook">A little perspective on a busy day.</p><p>See the time left today or this year, zoom out to a life-in-weeks grid, or pause with a short Stoic thought. It’s optional, and your birthday stays on your device.</p></div><span class="pro-mark" aria-hidden="true">◷</span>
+          </article>
+          <article id="school-planning" class="pro-card pro-card-lead has-shot">
+            <div><p class="pro-kicker">Family · Pro</p><h3>School routines &amp; Tonight’s Bag</h3><p class="pro-hook">Tomorrow’s kit, sorted tonight.</p><p>Plan clubs, kit days, lunches and pickups once, then see what each child needs. Pro adds more than one child and Tonight’s Bag reminders.</p></div><img src="/img/shots/thinksync/ipad-family.jpg" alt="School routines &amp; Tonight’s Bag screen in ThinkSync" width="1032" height="1376" loading="lazy" decoding="async" />
+          </article>
+          <article id="school-letters" class="pro-card pro-card-lead">
+            <div><p class="pro-kicker">Family · Pro</p><h3>School-letter scanning</h3><p class="pro-hook">From a school letter to a plan.</p><p>Photograph a letter in Family to read it in ThinkSync, instead of retyping it from scratch.</p></div><span class="pro-mark" aria-hidden="true">▤</span>
+          </article>
+          <article id="gift-lists" class="pro-card pro-card-lead has-shot">
+            <div><p class="pro-kicker">Gifts · Pro</p><h3>Gift Lists</h3><p class="pro-hook">Know what’s bought, wrapped and still missing.</p><p>One person’s list is free. Pro adds lists for more people and a Face ID lock. Keep gift links, prices, sizes and budgets with each person.</p></div><img src="/img/shots/thinksync/phone-gifts.jpg" alt="Gift Lists screen in ThinkSync" width="603" height="1311" loading="lazy" decoding="async" />
+          </article>
+          <article id="private-thoughts" class="pro-card pro-card-lead has-shot">
+            <div><p class="pro-kicker">Privacy · Pro</p><h3>Private Thoughts</h3><p class="pro-hook">A place for the things you don’t share.</p><p>Hold the brain button to open an encrypted, on-device space. Lock it with Face ID and a passcode or passphrase. These notes never sync or appear in search or widgets.</p></div><img src="/img/shots/thinksync/phone-private.jpg" alt="Private Thoughts screen in ThinkSync" width="603" height="1311" loading="lazy" decoding="async" />
+          </article></div>
+        <h3 id="pro-toolkit" class="pro-toolkit">More ways to make the week work</h3>
+        <div class="pro-grid pro-tools">          <article id="calendar" class="pro-card has-shot">
+            <div><p class="pro-kicker">Planning · Pro</p><h3>Month view &amp; calendar events</h3><p class="pro-hook">See the busy weeks coming.</p><p>Step back from your week, see what’s coming across the month and view Apple Calendar events alongside your plans.</p></div><img src="/img/shots/thinksync/ipad-month.jpg" alt="Month view &amp; calendar events screen in ThinkSync" width="1032" height="1376" loading="lazy" decoding="async" />
+          </article>
+          <article id="unfold" class="pro-card has-shot">
+            <div><p class="pro-kicker">Planning · Pro</p><h3>Unlimited Unfold</h3><p class="pro-hook">Give a messy list a place to go.</p><p>Turn a note or pasted list into dated tasks. With Pro, keep using Unfold without the free allowance.</p></div><img src="/img/shots/thinksync/phone-thoughts.jpg" alt="Unlimited Unfold screen in ThinkSync" width="603" height="1311" loading="lazy" decoding="async" />
+          </article>
+          <article id="templates" class="pro-card">
+            <div><p class="pro-kicker">Planning · Pro</p><h3>Week templates</h3><p>Save a week layout you like and reuse it instead of setting up the same plan from scratch.</p></div>
+          </article>
+          <article id="repeats" class="pro-card">
+            <div><p class="pro-kicker">Planning · Pro</p><h3>Flexible repeats</h3><p>Make recurring tasks follow your routine rather than writing the same task every week.</p></div>
+          </article>
+          <article id="weekly-review" class="pro-card has-shot">
+            <div><p class="pro-kicker">Planning · Pro</p><h3>Weekly review</h3><p>See what you finished, what’s still waiting and how your week came together.</p></div><img src="/img/shots/thinksync/phone-recap.jpg" alt="Weekly review screen in ThinkSync" width="603" height="1311" loading="lazy" decoding="async" />
+          </article>
+          <article id="reminders" class="pro-card">
+            <div><p class="pro-kicker">Planning · Pro</p><h3>Timed reminders</h3><p>Set an alert for the moment a task actually needs your attention.</p></div>
+          </article>
+          <article id="rollover" class="pro-card">
+            <div><p class="pro-kicker">Planning · Pro</p><h3>Auto-rollover</h3><p>Let unfinished tasks carry forward instead of copying them into tomorrow by hand.</p></div>
+          </article>
+          <article id="daily-notes" class="pro-card">
+            <div><p class="pro-kicker">Planning · Pro</p><h3>Daily notes</h3><p>Keep the extra context for a day alongside its tasks, where you’ll need it.</p></div>
+          </article>
+          <article id="apple-reminders" class="pro-card">
+            <div><p class="pro-kicker">Connected tools · Pro</p><h3>Apple Reminders</h3><p>Bring Apple Reminders into view alongside your plans, with your permission.</p></div>
+          </article>
+          <article id="widgets" class="pro-card">
+            <div><p class="pro-kicker">Connected tools · Pro</p><h3>Widgets</h3><p>Keep a glanceable view of your plans on your Home Screen without opening the app.</p></div>
+          </article>
+          <article id="siri-shortcuts" class="pro-card">
+            <div><p class="pro-kicker">Connected tools · Pro</p><h3>Siri &amp; Shortcuts</h3><p>Use voice and Apple Shortcuts to work with ThinkSync in the routines you already use.</p></div>
+          </article>
+          <article id="focus" class="pro-card">
+            <div><p class="pro-kicker">Focus · Pro</p><h3>Focus sessions</h3><p>Set time aside for one thing, with Today in the Dynamic Island so it stays close at hand.</p></div>
+          </article>
+          <article id="themes" class="pro-card">
+            <div><p class="pro-kicker">Make it yours · Pro</p><h3>Eight extra colours &amp; matching icons</h3><p>Pick a colour that feels like you and match it to the app icon.</p></div>
+          </article></div>
+        <p class="pro-free"><strong>Free to start:</strong> the weekly planner, Thoughts, Tidy, search, iCloud sync, backups and one gift list. Pro is £1.99 monthly, £14.99 yearly or £24.99 for a one-off lifetime unlock. <a href="/support/#thinksync">ThinkSync support</a>.</p>
+      </section>
+
       <section aria-labelledby="news-h">
         <p class="eyebrow">What's new</p>
         <h2 id="news-h">Coming to iPhone and iPad first</h2>
-        <div class="news reveal"><ul class="points"><li>ThinkSync 1.2 is with the App Store for iPhone and iPad</li><li>A Mac version and an iPhone Duo layout are on the way</li><li>Your plans sync between every device through your own iCloud</li></ul></div>
+        <div class="news reveal"><ul class="points"><li>ThinkSync 1.2 is with the App Store for iPhone and iPad</li><li>The iPad layout puts your week beside Thoughts, Calendar or Family. A Mac version is planned.</li><li>Your plans sync between every device through your own iCloud</li></ul></div>
       </section>
       <section aria-labelledby="faq-h">
         <p class="eyebrow">Questions</p>
         <h2 id="faq-h">Good to know</h2>
-                <div class="faq"><details><summary>When is it out?</summary><p>ThinkSync is with the App Store for iPhone and iPad now. This page will have the download link the day it&#x27;s out, and the Mac and iPhone Duo versions follow after that.</p></details><details><summary>What&#x27;s free and what&#x27;s Pro?</summary><p>Planning your week, Thoughts, Tidy, search, iCloud sync, backups and one gift list are always free. Pro adds private thoughts, the month view, week templates, flexible repeats, timed reminders, daily notes, calendar events, Apple Reminders, widgets, the Live Activity, focus sessions, Siri and Shortcuts, more gift lists and the Face ID lock, and eight extra colours with matching app icons.</p></details><details><summary>How much is Pro?</summary><p>£1.99 a month, £14.99 a year, or £24.99 once for lifetime access. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period.</p></details><details><summary>Do I need an account?</summary><p>No. There are no accounts, ads or tracking. Your plans stay on your device and in your own iCloud.</p></details></div>
+                <div class="faq"><details><summary>When is it out?</summary><p>ThinkSync is with the App Store for iPhone and iPad now. This page will have the download link the day it&#x27;s out, and a Mac version is planned.</p></details><details><summary>What&#x27;s free and what&#x27;s Pro?</summary><p>The weekly planner, Thoughts, Tidy, search, iCloud sync, backups and one gift list are free. <a href="#thinksync-pro">See every ThinkSync Pro feature</a> and the monthly, yearly and lifetime options.</p></details><details><summary>How much is Pro?</summary><p>£1.99 a month, £14.99 a year, or £24.99 once for lifetime access. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period.</p></details><details><summary>Do I need an account?</summary><p>No. There are no accounts, ads or tracking. Your plans stay on your device and in your own iCloud.</p></details></div>
       </section>
 
       <div class="closing reveal">
