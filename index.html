@@ -46,6 +46,9 @@
     .page { transition: opacity .6s ease; }
     @media (prefers-reduced-motion: reduce) { .intro-splash { display: none !important; } .splash-pending .page { opacity: 1; } }
   </style>
+<style>
+.flagship{width:min(1220px,calc(100% - 2rem));margin:0 auto;padding:clamp(2rem,5vw,4.5rem) 0 1rem}.flagship>.eyebrow,.flagship>h1,.flag-studio,.flag-more{text-align:center}.flagship>h1{font-size:clamp(2.2rem,6vw,4.7rem);line-height:1.02;margin:.35em 0 .55em}.flagship-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.85rem,2vw,1.4rem)}.flag-card{--accent:#ffb8bd;display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,36%);align-items:center;gap:clamp(.75rem,2vw,1.6rem);border:1px solid #793943;border-radius:1.45rem;padding:clamp(1rem,2.2vw,1.85rem);background:radial-gradient(ellipse at 100% 0%,#49202b,#1e111a 68%);color:#fff7fa;scroll-margin-top:6rem}.flag-think{--accent:#e4fca4;border-color:#53674c;background:radial-gradient(ellipse at 100% 0%,#334939,#17221e 68%);color:#f5fff1}.flag-card h2{margin:.12em 0;font-size:clamp(1.7rem,3.2vw,3rem);line-height:1.02;letter-spacing:-.045em}.flag-card p{margin:.5em 0;line-height:1.42}.flag-card .flag-kicker{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:740}.flag-card .flag-hook{font-weight:700;color:var(--accent)}.flag-card ul{padding-inline-start:1.12rem;margin:.8rem 0;font-size:.87rem;line-height:1.45}.flag-card li+li{margin-top:.25em}.flag-screen{width:100%;max-height:320px;object-fit:contain;height:auto;display:block;filter:drop-shadow(0 10px 18px #0008)}.flag-actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin-top:1rem}.flag-actions>a:not(.pill-btn){color:var(--accent);font-size:.85rem;text-decoration:underline;text-underline-offset:.22em}.flag-actions .pill-btn{background:var(--accent);color:#151518;text-decoration:none}.flag-studio{margin:1.25rem auto;color:#d2c9cd;font-size:.88rem}.flag-more{margin:clamp(2rem,6vw,5rem) auto 0;padding:0 1rem}.flag-more h2{margin:.25em 0}.flag-actions a:focus-visible{outline:2px solid #fff;outline-offset:4px}@media(max-width:880px){.flagship-grid{grid-template-columns:minmax(0,1fr)}.flag-screen{max-height:260px}}@media(max-width:365px){.flag-card{grid-template-columns:minmax(0,1fr) minmax(65px,28%);gap:.55rem}.flag-card li{font-size:.8rem}}
+</style>
 </head>
 <body>
 <div id="intro-splash" class="intro-splash" aria-hidden="true">
@@ -77,51 +80,48 @@
           <a href="/#apps">Apps</a>
           <a href="/support/">Support</a>
         </nav>
-        <a class="pill-btn top" href="https://apps.apple.com/app/id6810855609">Get Noir Market 1.3</a>
+        <a class="pill-btn top" href="/#top">Our flagships</a>
       </div>
     </header>
 
     <main id="main">
-      <div class="hero home-hero" id="top">
-        <div class="hero-brain rise" aria-hidden="true"><div class="float"><img src="/redhead-logo/images/brain.webp" alt="" width="597" height="630" /><span class="shine"></span></div></div>
-        <h1 class="rise">Games with character.<br /><span class="grad">Apps that earn their place.</span></h1>
-        <p class="lede rise">An independent studio by Ryan Mullen, making two kinds of thing for iPhone, iPad and Mac. Pick a side.</p>
-      </div>
-      <div class="doors">
-          <div class="door games reveal" style="--tint: rgba(255,72,81,.18)">
-            <p class="door-eyebrow">Games</p>
-            <h2>Worlds to get lost in.</h2>
-            <p class="door-text">Darkly funny, beautifully made, and built to be played for hours.</p>
-            <a class="door-lead" href="#noir-market"><img src="/img/noir-icon.jpg" alt="" width="72" height="72" /><span><small>Lead game</small><strong>Noir Market</strong><em>Trade smart. Play dirty. Come out on top.</em></span></a>
-            <div class="door-foot"><span class="door-more">Also <a href="/games/aztlan-isle/" title="Aztlan Isle"><img src="/img/aztlan-icon.jpg" alt="Aztlan Isle" width="44" height="44" loading="lazy" /></a></span><a class="pill-btn" href="#games">Explore the games</a></div>
-          </div>
-          <div class="door apps reveal" style="--tint: rgba(215,249,144,.14)">
-            <p class="door-eyebrow">Apps by Redhead Games</p>
-            <h2>Less to remember.</h2>
-            <p class="door-text">Calm, focused tools that each do one job well. No accounts, ever.</p>
-            <a class="door-lead" href="#thinksync"><img src="/img/thinksync-icon.jpg" alt="" width="72" height="72" /><span><small>Lead app</small><strong>ThinkSync</strong><em>Less to remember.</em></span></a>
-            <div class="door-foot"><span class="door-more">Also <a href="/apps/vanta-spatial/" title="VANTA Spatial"><img src="/img/vanta-icon.png" alt="VANTA Spatial" width="44" height="44" loading="lazy" /></a><a href="/apps/alyve-wall/" title="ALYVE WALL"><img src="/img/alyve-icon.jpg" alt="ALYVE WALL" width="44" height="44" loading="lazy" /></a><a href="/apps/meetcost/" title="MeetCost"><img src="/img/meetcost-icon.jpg" alt="MeetCost" width="44" height="44" loading="lazy" /></a></span><a class="calm-btn" href="#apps">See the apps</a></div>
-          </div>
-      </div>
-      <p class="fine center reveal">No ads. No tracking. No accounts.</p>
+      <section class="flagship" id="top" aria-labelledby="flagship-title">
+        <p class="eyebrow">Redhead Games · Independent studio</p>
+        <h1 id="flagship-title">Our two <span class="grad">flagships.</span></h1>
+        <div class="flagship-grid">
+          <article id="noir-market" class="flag-card flag-noir">
+            <div class="flag-body">
+              <p class="flag-kicker">Flagship game · Out now</p>
+              <h2>Noir Market</h2>
+              <p class="flag-hook">Trade smart. Play dirty.</p>
+              <p>A darkly funny strategy game. Buy low, sell high and see what you can build in 30 days.</p>
+              <ul><li>Trade across a fictional UK and Ireland</li><li>Take on a daily challenge and climb the leaderboard</li><li>Play on iPhone or iPad, with iCloud sync</li></ul>
+              <div class="flag-actions"><a class="pill-btn" href="https://apps.apple.com/app/id6810855609">Get Noir Market</a><a href="/games/noir-market/">Explore the game</a></div>
+            </div>
+            <img class="flag-screen" src="/img/shots/noir-market/02_market.jpg" alt="The trading screen in Noir Market" width="603" height="1311" fetchpriority="high" decoding="async" />
+          </article>
+          <article id="thinksync" class="flag-card flag-think">
+            <div class="flag-body">
+              <p class="flag-kicker">Flagship app · Coming soon</p>
+              <h2>ThinkSync</h2>
+              <p class="flag-hook">Less to remember.</p>
+              <p>A calm weekly planner for everything you’re carrying in your head.</p>
+              <ul><li>See seven days at once and capture thoughts as they come</li><li>Keep school routines, gift lists and private thoughts in one app</li><li>Explore Pro, from school-letter scanning to focus sessions</li></ul>
+              <div class="flag-actions"><a class="pill-btn" href="/apps/thinksync/">Explore ThinkSync</a><a href="/apps/thinksync/#thinksync-pro">See every Pro feature</a></div>
+            </div>
+            <img class="flag-screen" src="/img/shots/thinksync/phone-week.jpg" alt="ThinkSync’s week view with seven stacked day cards" width="603" height="1311" decoding="async" />
+          </article>
+        </div>
+        <p class="flag-studio">Made by Ryan Mullen, an independent developer building for iPhone, iPad and Mac.</p>
+      </section>
+      <div class="flag-more"><p class="eyebrow">The rest of the studio</p><h2>More from Redhead Games</h2></div>
 
       <div class="zone zone-games" id="games">
         <section aria-labelledby="games-h">
           <p class="eyebrow">Games</p>
           <h2 id="games-h">Worlds to get lost in.</h2>
-          <p class="sub">Led by Noir Market, a darkly funny trading game, with Aztlan Isle's peaceful island civilisation alongside.</p>
+          <p class="sub">Build an island civilisation in Aztlan Isle, or peek at what’s in development.</p>
           <div class="apps">
-          <article class="app featured reveal" id="noir-market" style="--tint: rgba(255,72,81,.18)">
-            <div class="app-head">
-              <img class="app-icon" src="/img/noir-icon.jpg" alt="" width="84" height="84" />
-              <div><h3><a href="/games/noir-market/">Noir Market</a></h3><p class="tagline">Trade smart. Play dirty. Come out on top.</p></div>
-            </div>
-            <div class="stage trio"><div class="t-l" aria-hidden="true"><div class="phone"><img src="/img/shots/noir-market/05_noirnet.jpg" alt="" width="603" height="1311" loading="lazy" decoding="async" /></div></div><div class="t-c"><div class="phone"><div class="screen live noir-live" role="img" aria-label="Noir Market&#x27;s title screen: the neon sign flickers as powder falls"><img src="/img/live/noir-title.jpg" alt="" width="644" height="1400" /><canvas class="snow"></canvas><i class="nl nl-noir"></i><i class="nl nl-market"></i><i class="nl nl-e"></i></div></div></div><div class="t-r" aria-hidden="true"><div class="phone"><img src="/img/shots/noir-market/02_market.jpg" alt="" width="603" height="1311" loading="lazy" decoding="async" /></div></div></div>
-            <ul class="chips"><li class="hot">New in 1.3</li><li>iPhone</li><li>iPad</li><li class="hot">iPhone Duo</li><li>Free to play</li></ul>
-            <p class="desc">A dark, darkly funny trading and strategy game set in a fictional criminal underworld across the UK and Ireland. Buy low, sell high and stay one step ahead of the police, the loan sharks and a rival who never forgets. How much can you be worth when the thirty days are up?</p>
-            <ul class="points"><li><b>Built for iPhone Duo:</b> unfold it for a two-pane market, with prices on one side and the street on the other</li><li>Now on iPad, with a two-column layout built for the big screen</li><li>A named rival who holds a grudge, and a showdown in a car park</li><li>Daily Challenge twists: the same new rule for everyone, every day</li><li>City events announced on NOIRNET two nights ahead</li><li>Six endings, from retiring to Spain to turning informant</li></ul>
-            <div class="actions"><a class="store-badge" href="https://apps.apple.com/app/id6810855609"><img src="/img/badges/app-store.svg" alt="Download Noir Market on the App Store" width="120" height="40" /></a><a class="textlink" href="/games/noir-market/">More about Noir Market</a></div>
-          </article>
           <article class="app reveal" id="aztlan-isle" style="--tint: rgba(255,186,73,.16)">
             <div class="app-head">
               <img class="app-icon" src="/img/aztlan-icon.jpg" alt="" width="84" height="84" loading="lazy" />
@@ -148,19 +148,8 @@
         <section aria-labelledby="apps-h">
           <p class="eyebrow">Apps by Redhead Games</p>
           <h2 id="apps-h">Small tools, done properly.</h2>
-          <p class="sub">Led by ThinkSync, a calm weekly planner. Each one does a single job well, looks good doing it, and never asks for an account.</p>
+          <p class="sub">Wallpaper tools and a meeting-cost timer, made by the same independent studio.</p>
           <div class="apps">
-          <article class="app featured reveal" id="thinksync" style="--tint: rgba(215,249,144,.14)">
-            <div class="app-head">
-              <img class="app-icon" src="/img/thinksync-icon.jpg" alt="" width="84" height="84" />
-              <div><h3><a href="/apps/thinksync/">ThinkSync</a></h3><p class="tagline">Less to remember.</p></div>
-            </div>
-            <div class="stage trio"><div class="t-l" aria-hidden="true"><div class="phone"><img src="/img/shots/thinksync/phone-thoughts.jpg" alt="" width="603" height="1311" loading="lazy" decoding="async" /></div></div><div class="t-c"><div class="phone"><div class="screen live thinksync-live" role="img" aria-label="ThinkSync opening: three bars fill with colour, the name slides out and the full stop wobbles, then the week appears"><img src="/img/shots/thinksync/phone-week.jpg" alt="" width="644" height="1400" /><div class="ts-splash"><div class="ts-lock"><span class="ts-mark"><i style="--n:0"><b></b></i><i style="--n:1"><b></b></i><i style="--n:2"><b></b></i></span><span class="ts-name"><span>thinksync</span><em>.</em></span></div><p>Less to remember.</p></div></div></div></div><div class="t-r" aria-hidden="true"><div class="phone"><img src="/img/shots/thinksync/phone-month.jpg" alt="" width="603" height="1311" loading="lazy" decoding="async" /></div></div></div>
-            <ul class="chips"><li class="soon">Coming soon</li><li>iPhone</li><li>iPad</li><li>Mac and iPhone Duo next</li></ul>
-            <p class="desc">A calm weekly planner. Seven days, stacked like cards. Tap a day to open it, plan it in seconds, and fold it away. Catch every stray thought, sort them in a minute, and keep the private ones behind Face ID. No dashboards. No streaks. No noise.</p>
-            <ul class="points"><li>All seven days on one screen, with tasks typed in plain English</li><li>Shake or speak to catch a thought, then Tidy them one card at a time</li><li>Family planning, gift lists and private thoughts behind Face ID</li></ul>
-            <div class="actions"><span class="coming">Coming soon to the App Store</span><a class="textlink" href="/apps/thinksync/">More about ThinkSync</a></div>
-          </article>
           </div>
           <div class="apps three">
           <article class="app reveal" id="vanta-spatial" style="--tint: rgba(139,92,246,.22)">
