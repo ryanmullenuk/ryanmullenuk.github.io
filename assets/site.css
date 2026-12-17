@@ -523,3 +523,10 @@ footer a:hover { color: var(--ink); }
 @keyframes cyc { 0% { opacity: 0; } 4%, 14.3% { opacity: 1; } 18.3%, 100% { opacity: 0; } }
 @keyframes cyc-base { 0%, 100% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .screen.cyc > img { animation: none; } }
+
+/* Small, low-key link to the temporary Aztlan Isle browser test site. */
+.play.test-tile { max-width: 440px; margin: 10px auto 0; padding: 12px 16px; gap: 14px; border-radius: 16px; background: rgba(255,255,255,.025); }
+.play.test-tile img { width: 40px; height: 40px; border-radius: 10px; }
+.play.test-tile strong { font-size: 15px; margin-bottom: 2px; }
+.play.test-tile span { font-size: 13px; }
+.play.test-tile .arrow { font-size: 18px; }

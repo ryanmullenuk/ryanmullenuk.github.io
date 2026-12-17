@@ -8,7 +8,7 @@ Edit the APPS data, then rebuild and commit the generated HTML.
 import html, math, os, random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "13"
+V = "14"
 import os
 EXTRA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extras")
 def extra(name):
@@ -538,16 +538,9 @@ def home():
         <section aria-labelledby="games-h">
           <p class="eyebrow">Games</p>
           <h2 id="games-h">Worlds to get lost in.</h2>
-          <p class="sub">Build an island civilisation in Aztlan Isle, or peek at what’s in development.</p>
+          <p class="sub">Guide your people from two settlers to a city of stepped pyramids in Aztlan Isle, on iPhone, iPad and Mac.</p>
           <div class="apps">
-""" + app_card(aztlan) + """            <a class="app play-card reveal" href="/aztlan-isle/" id="play">
-              <p class="eyebrow">Play online</p>
-              <img src="/img/aztlan-icon.jpg" alt="" width="96" height="96" loading="lazy" />
-              <h3>Aztlan Isle in your browser</h3>
-              <p class="desc">Early builds and experiments, before they reach the App Store. Password required.</p>
-              <span class="textlink">Play now →</span>
-            </a>
-          </div>
+""" + app_card(aztlan, True) + """          </div>
         </section>
       </div>
 
@@ -562,6 +555,12 @@ def home():
 """ + "".join(app_card(x) for x in rest) + """          </div>
         </section>
       </div>
+
+      <a class="play test-tile reveal" href="/aztlan-isle/" id="play">
+        <img src="/img/aztlan-icon.jpg" alt="" width="40" height="40" loading="lazy" />
+        <div><strong>Aztlan Isle test build</strong><span>A temporary browser test site. Password required.</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
 
       <div class="closing reveal">
         <div class="orb" aria-hidden="true"></div>
