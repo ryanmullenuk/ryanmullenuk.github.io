@@ -370,9 +370,9 @@ footer a:hover { color: var(--ink); }
 @keyframes az-blink { 0%, 94.5% { transform: scaleY(0); } 96%, 97.6% { transform: scaleY(1); } 99.2%, 100% { transform: scaleY(0); } }
 /* MeetCost: the real timer screen with the clock and the cost ticking over it. */
 @font-face { font-family: "Outfit Digits"; src: url("/fonts/outfit-digits.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-.meetcost-live b { position: absolute; left: 0; right: 0; text-align: center; color: #fff; line-height: 1; font-family: "Outfit Digits", var(--display); font-variant-numeric: tabular-nums; translate: 0 -50%; }
-.meetcost-live .mc-el { top: 34.5%; font-size: 13.2cqw; font-weight: 500; }
-.meetcost-live .mc-cost { top: 48.1%; font-size: 14.4cqw; font-weight: 600; text-shadow: 0 0 5cqw rgba(90,200,255,.55); }
+.meetcost-live b { position: absolute; left: 0; right: 0; text-align: center; color: #fff; line-height: 1; font-family: "Geist Sub", var(--display); font-variant-numeric: tabular-nums; translate: 0 -50%; letter-spacing: -.02em; }
+.meetcost-live .mc-el { top: 33.3%; font-size: 13.6cqw; font-weight: 500; }
+.meetcost-live .mc-cost { top: 47.3%; font-size: 14.2cqw; font-weight: 600; }
 /* ALYVE WALL on the Mac: the Aurora wallpaper drawn live across the whole desktop. */
 .alyve-mac { position: relative; overflow: hidden; container-type: inline-size; background: #02040a; }
 .alyve-mac canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -400,30 +400,46 @@ footer a:hover { color: var(--ink); }
 @media (max-width: 860px) { .ch-media .ipad { --w: min(86vw, 420px); } }
 
 /* ThinkSync's opening, played over its week screen, the same way the app opens. */
-@font-face { font-family: "Geist ThinkSync"; src: url("/fonts/geist-thinksync.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-.ts-splash { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4.5cqw; background: #0d0f0e; font-family: "Geist ThinkSync", var(--display); opacity: 0; }
-.ts-lock { display: flex; align-items: flex-end; }
-.ts-mark { display: flex; flex-direction: column; gap: 1.5cqw; width: 9.45cqw; margin-bottom: 1.2cqw; }
-.ts-mark i { display: block; position: relative; overflow: hidden; height: 2.35cqw; width: calc(100% - var(--n) * 21%); border-radius: .55cqw; background: rgba(255,255,255,.14); }
-.ts-mark b { position: absolute; inset: 0; background: #d7f990; transform: scaleX(0); transform-origin: 0 50%; }
-.ts-name { display: flex; align-items: baseline; overflow: hidden; max-width: 0; margin-left: 0; color: #fff; font-size: 12.9cqw; font-weight: 600; letter-spacing: -.62cqw; line-height: 1.1; opacity: 0; }
-.ts-name span, .ts-name em { display: inline-block; }
-.ts-name span { transform: translateX(-100%); }
-.ts-name em { font-style: normal; color: #d7f990; transform-origin: 50% 100%; transform: scale(.01); }
-.ts-splash p { margin: 0; color: rgba(235,235,245,.6); font-size: 4.73cqw; letter-spacing: .05cqw; opacity: 0; }
+@font-face { font-family: "Geist Sub"; src: url("/fonts/geist-subset.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* ThinkSync opening, ported from SplashView.swift: the week stacks up, today opens and ticks,
+   then today's card shrinks into the full stop of "thinksync." (1u = 1pt on a 440pt-wide iPhone). */
+.ts-splash { --u: .2273cqw; --acc: #d7f990; position: absolute; inset: 0; overflow: hidden; background: #0d0f0e; font-family: "Geist Sub", var(--display); opacity: 0; }
+.ts-splash .tc { position: absolute; left: 50%; top: calc(50% + var(--y0) * var(--u)); translate: -50% -50%; width: calc(230 * var(--u)); height: calc(30 * var(--u)); border-radius: calc(15 * var(--u)); background: #202321; box-shadow: 0 calc(6 * var(--u)) calc(14 * var(--u)) rgba(0,0,0,.1); opacity: 0; display: flex; align-items: center; }
+.ts-splash .tc.edge { width: calc(208 * var(--u)); background: rgba(32,35,33,.7); }
+.ts-splash .tc.today { z-index: 1; }
+.ts-row { display: flex; align-items: center; gap: calc(18 * var(--u)); padding-left: calc(26 * var(--u)); opacity: 0; white-space: nowrap; }
+.ts-box { display: grid; place-items: center; flex: none; width: calc(38 * var(--u)); height: calc(38 * var(--u)); border-radius: calc(12 * var(--u)); background: #171917; transform: scale(.01); }
+.ts-box svg { width: calc(19 * var(--u)); height: calc(14 * var(--u)); overflow: visible; }
+.ts-box path { fill: none; stroke: var(--acc); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; }
+.ts-lines { display: flex; flex-direction: column; gap: calc(10 * var(--u)); }
+.ts-lines i { display: block; height: calc(12 * var(--u)); width: calc(118 * var(--u)); border-radius: 99px; background: rgba(23,25,23,.85); opacity: 0; transform: translateX(calc(-12 * var(--u))); }
+.ts-lines i + i { height: calc(10 * var(--u)); width: calc(76 * var(--u)); background: rgba(23,25,23,.4); }
+.ts-word { position: absolute; left: 50%; top: calc(50% - 10 * var(--u)); translate: -50% -50%; color: #fff; font-size: calc(46 * var(--u)); font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.ts-word span { display: inline-block; letter-spacing: calc(-1.8 * var(--u)); opacity: 0; transform: translateY(calc(8 * var(--u))); }
+.ts-word b { display: inline-block; width: calc(10 * var(--u)); height: calc(10 * var(--u)); margin-left: calc(4 * var(--u)); border-radius: 50%; background: var(--acc); opacity: 0; }
+.ts-splash p { position: absolute; left: 0; right: 0; top: calc(50% + 42 * var(--u)); translate: 0 -50%; margin: 0; text-align: center; color: rgba(235,235,245,.6); font-size: calc(19 * var(--u)); letter-spacing: calc(.2 * var(--u)); opacity: 0; transform: translateY(calc(6 * var(--u))); }
 .thinksync-live.ts-on .ts-splash { animation: ts-splash 10s linear forwards; }
-.thinksync-live.ts-on .ts-mark b { animation: ts-fill .38s ease-in-out forwards; animation-delay: calc(.2s + var(--n, 0) * .52s); }
-.thinksync-live.ts-on .ts-mark i:nth-child(1) b { --n: 0; } .thinksync-live.ts-on .ts-mark i:nth-child(2) b { --n: 1; } .thinksync-live.ts-on .ts-mark i:nth-child(3) b { --n: 2; }
-.thinksync-live.ts-on .ts-name { animation: ts-open .55s cubic-bezier(.3,1.25,.5,1) 1.92s forwards; }
-.thinksync-live.ts-on .ts-name span { animation: ts-slide .55s cubic-bezier(.3,1.25,.5,1) 1.92s forwards; }
-.thinksync-live.ts-on .ts-name em { animation: ts-dot .9s linear 2.37s forwards; }
-.thinksync-live.ts-on .ts-splash p { animation: ts-tag .28s ease-out 2.55s forwards; }
-@keyframes ts-splash { 0%, 35.5% { opacity: 1; transform: none; } 38.7%, 100% { opacity: 0; transform: scale(1.06); } }
-@keyframes ts-fill { to { transform: scaleX(1); } }
-@keyframes ts-open { from { max-width: 0; margin-left: 0; opacity: 0; } to { max-width: 80cqw; margin-left: 4.5cqw; opacity: 1; } }
-@keyframes ts-slide { to { transform: none; } }
-@keyframes ts-dot { 0% { transform: scale(.01) rotate(0); } 14% { transform: scale(1.15) rotate(-24deg); } 30% { transform: scale(1) rotate(18deg); } 46% { transform: rotate(-11deg); } 62% { transform: rotate(6deg); } 76% { transform: rotate(-2deg); } 100% { transform: rotate(0); } }
-@keyframes ts-tag { from { opacity: 0; transform: translateY(1.5cqw); } to { opacity: 1; transform: none; } }
+.thinksync-live.ts-on .tc { animation: ts-cin .38s cubic-bezier(.2,.8,.2,1) calc(.1s + var(--i) * .045s) forwards, ts-spread .42s cubic-bezier(.3,1.45,.5,1) .53s forwards, ts-cout .22s ease-in 1.53s forwards; }
+.thinksync-live.ts-on .tc.today { animation: ts-cin .38s cubic-bezier(.2,.8,.2,1) .19s forwards, ts-open .42s cubic-bezier(.3,1.45,.5,1) .53s forwards, ts-morph .52s cubic-bezier(.65,0,.25,1) 1.59s forwards; }
+.thinksync-live.ts-on .ts-row { animation: ts-fade .2s ease-out .6s forwards, ts-unfade .14s ease-out 1.53s forwards; }
+.thinksync-live.ts-on .ts-box { animation: ts-pop .28s cubic-bezier(.3,1.6,.5,1) .83s forwards; }
+.thinksync-live.ts-on .ts-box path { animation: ts-tick .22s ease-out .97s forwards; }
+.thinksync-live.ts-on .ts-lines i { animation: ts-line .24s ease-out 1.05s forwards; }
+.thinksync-live.ts-on .ts-lines i + i { animation-delay: 1.11s; }
+.thinksync-live.ts-on .ts-word span { animation: ts-letter .22s ease-out calc(1.77s + var(--k) * .038s) forwards; }
+.thinksync-live.ts-on .ts-splash p { animation: ts-letter .3s ease-out 2.2s forwards; }
+@keyframes ts-splash { 0%, 31% { opacity: 1; transform: none; } 34.2%, 100% { opacity: 0; transform: scale(1.06); } }
+@keyframes ts-cin { from { opacity: 0; transform: translateY(calc(26 * var(--u))); } to { opacity: 1; transform: none; } }
+@keyframes ts-spread { from { top: calc(50% + var(--y0) * var(--u)); } to { top: calc(50% + var(--y1) * var(--u)); } }
+@keyframes ts-cout { to { opacity: 0; scale: .92; } }
+@keyframes ts-open { to { width: calc(262 * var(--u)); height: calc(108 * var(--u)); border-radius: calc(30 * var(--u)); background: var(--acc); box-shadow: 0 calc(6 * var(--u)) calc(14 * var(--u)) rgba(0,0,0,.25); } }
+@keyframes ts-morph { from { width: calc(262 * var(--u)); height: calc(108 * var(--u)); border-radius: calc(30 * var(--u)); background: var(--acc); left: 50%; top: 50%; opacity: 1; } to { width: calc(10 * var(--u)); height: calc(10 * var(--u)); border-radius: 50%; background: var(--acc); left: calc(50% + var(--dx, 100px)); top: calc(50% + var(--dy, 0px)); box-shadow: none; opacity: 1; } }
+@keyframes ts-fade { to { opacity: 1; } }
+@keyframes ts-unfade { from { opacity: 1; } to { opacity: 0; } }
+@keyframes ts-pop { to { transform: none; } }
+@keyframes ts-tick { to { stroke-dashoffset: 0; } }
+@keyframes ts-line { to { opacity: 1; transform: none; } }
+@keyframes ts-letter { to { opacity: 1; transform: none; } }
 
 /* ---------- Two ranges: Games and Apps by Redhead Games ---------- */
 .side-tag { margin-left: -14px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
@@ -500,3 +516,10 @@ footer a:hover { color: var(--ink); }
   .side-tag { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .door.games::after { animation: none; } }
+
+/* A phone that slowly cycles through screenshots (ThinkSync's themes). */
+.screen.cyc > img { animation: cyc calc(var(--n) * 1.8s) ease-in-out infinite; animation-delay: calc(var(--c) * 1.8s); opacity: 0; }
+.screen.cyc > img:first-child { opacity: 1; animation-name: cyc-base; }
+@keyframes cyc { 0% { opacity: 0; } 4%, 14.3% { opacity: 1; } 18.3%, 100% { opacity: 0; } }
+@keyframes cyc-base { 0%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .screen.cyc > img { animation: none; } }

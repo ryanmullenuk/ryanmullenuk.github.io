@@ -8,7 +8,11 @@ Edit the APPS data, then rebuild and commit the generated HTML.
 import html, math, os, random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "12"  # cache-buster for site.css / site.js
+V = "13"
+import os
+EXTRA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extras")
+def extra(name):
+    return open(os.path.join(EXTRA, name), encoding="utf-8").read()  # cache-buster for site.css / site.js
 EMAIL = "ryanmullenuk@yahoo.co.uk"
 e = html.escape
 
@@ -159,16 +163,22 @@ APPS = [
   ),
   dict(
     slug="meetcost", kind="app", path="/apps/meetcost/", name="MeetCost",
-    icon="/img/meetcost-icon.jpg", tint="rgba(143,216,255,.45)", card_tint="rgba(143,216,255,.16)",
+    icon="/img/meetcost-icon.jpg", tint="rgba(215,249,144,.4)", card_tint="rgba(215,249,144,.13)",
     tagline="Make every meeting count.",
     store="https://apps.apple.com/app/id6824489078", badges=["ios"],
-    chips=[("", "iPhone"), ("", "iPad")],
+    chips=[("hot", "New look"), ("", "iPhone"), ("", "iPad")],
     price="Free to use. MeetCost Pro is £1.99 a month, and you can cancel at any time.",
     desc="See what a meeting really costs before you send the invite, and whether Microsoft Teams or meeting face to face is cheaper.",
     points=[
       "True people cost, including on-costs and preparation time",
       "Every travel and venue expense, in six currencies",
       "Share a summary, image or PDF, never individual salaries",
+    ],
+    news_title="MeetCost 1.1: a whole new look",
+    news=[
+      "Restyled from top to bottom, with a calmer home screen that shows the cost both ways the moment you open it",
+      "Eight colour palettes, each with a matching app icon",
+      "MeetCost 1.1 is with the App Store now",
     ],
     features=[
       ("True people cost", "Add the people, their salaries and working hours, the meeting length and preparation time. Employer on-costs are included."),
@@ -190,39 +200,44 @@ APPS = [
     slug="thinksync", kind="app", path="/apps/thinksync/", name="ThinkSync",
     icon="/img/thinksync-icon.jpg", tint="rgba(215,249,144,.42)", card_tint="rgba(215,249,144,.14)",
     tagline="Less to remember.",
-    store=None, badges=[], coming="Coming soon to the App Store",
-    chips=[("soon", "Coming soon"), ("", "iPhone"), ("", "iPad"), ("", "Mac and iPhone Duo next")],
-    price="Coming soon to the App Store for iPhone and iPad, with Mac and iPhone Duo to follow. Free to use. ThinkSync Pro is £1.99 a month, £14.99 a year or £24.99 once.",
+    store="https://apps.apple.com/app/id6846448299", badges=["ios"],
+    chips=[("hot", "Out now"), ("", "iPhone"), ("", "iPad"), ("hot", "iPhone Duo"), ("soon", "Mac coming soon")],
+    price="Free on the App Store for iPhone, iPad and iPhone Duo, with a Mac version on the way. ThinkSync Pro is £1.99 a month, £14.99 a year or £24.99 once.",
     desc="A calm weekly planner. Seven days, stacked like cards. Tap a day to open it, plan it in seconds, and fold it away. Catch every stray thought, sort them in a minute, and keep the private ones behind Face ID. No dashboards. No streaks. No noise.",
     points=[
-      "All seven days on one screen, with tasks typed in plain English",
+      "All seven days on one screen, with the weather on every day",
       "Shake or speak to catch a thought, then Tidy them one card at a time",
-      "Family planning, gift lists and private thoughts behind Face ID",
+      "Seven nature themes, Lock Screen widgets, gift lists and private thoughts",
     ],
-    news_title="Coming to iPhone and iPad first",
+    news_title="New in ThinkSync 1.3",
     news=[
-      "ThinkSync 1.2 is with the App Store for iPhone and iPad",
-      "A Mac version and an iPhone Duo layout are on the way",
-      "Your plans sync between every device through your own iCloud",
+      "Weather on your week: each day shows its forecast, with a heads-up when plans meet rain, wind or snow. Free for everyone.",
+      "Seven nature themes, like Reef, Night Swim and Cinnabar, recolour the app, the widgets and the app icon",
+      "Your next three things to do on the Lock Screen, each with a tap to tick it off, and confetti when you finish",
+      "Daily Wins, memento mori and two-way sync with your iCloud, Google or Outlook calendars",
+      "Made for iPhone Duo: open it and your week stays on the left, with Thoughts, the month or Family beside it",
+      "Coming next: ThinkSync for Mac, with the whole week across your screen, a menu bar and a quick panel under the notch",
     ],
     features=[
       ("Your week, at a glance", "All seven days on one screen, today open. Type \u201ccall Sam tomorrow at 3pm\u201d and it lands in the right place. Drag tasks between days, swipe to tick them off or push them to tomorrow."),
+      ("Weather on your week", "Switch on weather and every day shows its forecast, with a heads-up when plans meet rain, wind or snow. Celsius, Fahrenheit or automatic. Free for everyone."),
       ("Empty your head", "Thoughts holds everything that doesn't have a day yet. Shake your iPhone, or tap the mic and just speak, to catch one before it's gone. Unfold turns a messy note into tidy tasks."),
       ("Tidy", "Your thoughts are dealt out one card at a time: give it a day, keep it, or let it go. Sorting them takes a minute."),
-      ("Start and end well", "A gentle morning planner picks three things that matter today, a finished day folds shut with a small celebration, and a weekly recap shows how your week came together."),
+      ("Start and end well", "A gentle morning planner picks three things that matter today, a finished day folds shut with confetti, and a weekly recap shows how your week came together. Daily Wins adds a small tip or line of wisdom each day."),
       ("Family", "Switch on parent mode for tonight's bag, the school week, routines, holidays and notes for each child. Photograph a school letter and ThinkSync reads the dates out of it."),
       ("Gift lists", "A list for each person with prices, links and a budget. Share a web page straight into someone's list, swipe to mark it bought, and lock the lot with Face ID."),
       ("Private thoughts", "Hold the brain button for two seconds to open a private space, locked with Face ID and a passcode or passphrase. Encrypted on your device, never synced, never in search or widgets."),
-      ("Everywhere you look", "Home and Lock Screen widgets, a Today Live Activity, Control Centre buttons, Siri and Shortcuts, calendar events and Apple Reminders, all in one calm place."),
-      ("Made to feel good", "Thoughtful haptics and fluid, bouncy motion, light and dark, nine colours with matching app icons, and iCloud sync between your iPhone and iPad."),
+      ("Your colours", "Seven themes inspired by nature recolour the app, the widgets and the app icon, plus eight extra accent colours."),
+      ("Everywhere you look", "Lock Screen and Home Screen widgets, countdowns, a Live Activity, Siri and Shortcuts, two-way calendar sync and Apple Reminders, all in one calm place."),
     ],
     faq=[
-      ("When is it out?", "ThinkSync is with the App Store for iPhone and iPad now. This page will have the download link the day it's out, and the Mac and iPhone Duo versions follow after that."),
-      ("What's free and what's Pro?", "Planning your week, Thoughts, Tidy, search, iCloud sync, backups and one gift list are always free. Pro adds private thoughts, the month view, week templates, flexible repeats, timed reminders, daily notes, calendar events, Apple Reminders, widgets, the Live Activity, focus sessions, Siri and Shortcuts, more gift lists and the Face ID lock, and eight extra colours with matching app icons."),
+      ("Where can I get it?", "ThinkSync is out now on the App Store for iPhone and iPad, and it is made for iPhone Duo too. A Mac version is on the way."),
+      ("What's free and what's Pro?", "The weekly planner, weather, Thoughts, Tidy, search, iCloud sync, backups and one gift list are free. Pro adds private thoughts and memento mori, the month view and two-way calendar sync, more gift lists with a Face ID lock, family extras, unlimited Unfold, templates, repeats, reminders, widgets, focus sessions, and the seven themes with matching icons. Every Pro feature is listed further down this page."),
       ("How much is Pro?", "£1.99 a month, £14.99 a year, or £24.99 once for lifetime access. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period."),
       ("Do I need an account?", "No. There are no accounts, ads or tracking. Your plans stay on your device and in your own iCloud."),
     ],
     support="/support/#thinksync", privacy="/apps/thinksync/privacy/",
+    extra_css="thinksync-pro.css", extra_html="thinksync-pro.html",
   ),
 ]
 BY = {a["slug"]: a for a in APPS}
@@ -254,7 +269,7 @@ def head(title, desc, path, extra_head="", og_image="https://redhead.games/img/l
 
 NOIR_STORE = "https://apps.apple.com/app/id6810855609"
 
-def topbar(current="", side=""):
+def topbar(current="", side="", home=False):
     """side: "games" or "apps" sets the section label and the button on the right."""
     def nav(href, label, key):
         cur = ' aria-current="page"' if key == current else ""
@@ -265,7 +280,8 @@ def topbar(current="", side=""):
                else '<a class="pill-btn top" href="/apps/thinksync/">ThinkSync · Coming soon</a>')
         tag = '<a class="side-tag" href="/#apps">Apps</a>'
     else:
-        cta = f'<a class="pill-btn top" href="{NOIR_STORE}">Get Noir Market 1.3</a>'
+        cta = ('<a class="pill-btn top" href="/#top">Our flagships</a>' if home
+               else f'<a class="pill-btn top" href="{NOIR_STORE}">Get Noir Market 1.3</a>')
         tag = '<a class="side-tag" href="/#games">Games</a>' if side == "games" else ""
     return f"""    <a class="skip" href="#main">Skip to content</a>
     <header class="topbar">
@@ -380,14 +396,17 @@ def live(which, alt=""):
                  '<span class="az-shine"><b></b></span>' + "".join(lids(f) for f in AZ_FIGS) + '<canvas class="pollen"></canvas>')
         label = "Aztlan Isle's title screen: golden pollen drifts and the two islanders blink"
     elif which == "thinksync":
-        bars = "".join(f'<i style="--n:{n}"><b></b></i>' for n in range(3))
+        cards = "".join(
+            f'<i class="tc{" edge" if n in (0, 4) else ""}{" today" if n == 2 else ""}" style="--i:{n};--y0:{y0};--y1:{y1}">'
+            + ('<span class="ts-row"><span class="ts-box"><svg viewBox="0 0 19 14" aria-hidden="true"><path d="M0 7.7 6.8 14 19 0" /></svg></span><span class="ts-lines"><i></i><i></i></span></span>' if n == 2 else "")
+            + "</i>" for n, (y0, y1) in enumerate([(-80, -111), (-40, -71), (0, 0), (40, 71), (80, 111)]))
+        word = "".join(f'<span style="--k:{k}">{ch}</span>' for k, ch in enumerate("thinksync"))
         inner = ('<img src="/img/shots/thinksync/phone-week.jpg" alt="" width="644" height="1400" />'
-                 f'<div class="ts-splash"><div class="ts-lock"><span class="ts-mark">{bars}</span>'
-                 '<span class="ts-name"><span>thinksync</span><em>.</em></span></div><p>Less to remember.</p></div>')
-        label = "ThinkSync opening: three bars fill with colour, the name slides out and the full stop wobbles, then the week appears"
+                 f'<div class="ts-splash">{cards}<div class="ts-word">{word}<b></b></div><p>Less to remember.</p></div>')
+        label = "ThinkSync opening: the week stacks up, today opens and a task is ticked, then today becomes the full stop of the name, and the week appears"
     else:  # meetcost
         inner = ('<img src="/img/live/meetcost-timer.jpg" alt="" width="644" height="1400" />'
-                 '<b class="mc-el" data-mc="el">00:24:47</b><b class="mc-cost" data-mc="cost">£675.86</b>')
+                 '<b class="mc-el" data-mc="el">00:31:17</b><b class="mc-cost" data-mc="cost">£853.01</b>')
         label = "MeetCost's live timer counting up the cost of a meeting"
     return f'<div class="phone"><div class="screen live {which}-live" role="img" aria-label="{e(alt or label)}">{inner}</div></div>'
 
@@ -397,6 +416,11 @@ def alyve_mac():
             '</div></div><div class="base"></div></div>')
 
 def device(kind, src, alt="", lazy=True):
+    if src.startswith("cycle:"):
+        ims = src[6:].split(",")
+        lazy_attr = ' loading="lazy"'
+        stack = "".join(f'<img src="{SHOT + x}" alt="" width="644" height="1400" style="--c:{i}"{"" if i == 0 else lazy_attr} />' for i, x in enumerate(ims))
+        return f'<div class="phone"><div class="screen live cyc" role="img" aria-label="{e(alt)}" style="--n:{len(ims)}">{stack}</div></div>'
     if src.startswith("live:"):
         return live(src[5:])
     if src == "alyve-mac":
@@ -414,9 +438,9 @@ def card_stage(a):
     if s == "alyve-wall":
         return f'<div class="stage pair">{alyve_mac()}<div class="phone"><div class="screen alyve-demo" role="img" aria-label="An animated wallpaper drifting behind a Lock Screen clock"><canvas></canvas><div class="lock" data-clock><small>Thursday 11 December</small><b>9:41</b></div></div></div></div>'
     if s == "thinksync":
-        return f'<div class="stage trio"><div class="t-l" aria-hidden="true">{frame("phone", "/img/shots/thinksync/phone-thoughts.jpg")}</div><div class="t-c">{live("thinksync")}</div><div class="t-r" aria-hidden="true">{frame("phone", "/img/shots/thinksync/phone-month.jpg")}</div></div>'
+        return f'<div class="stage trio"><div class="t-l" aria-hidden="true">{frame("phone", "/img/shots/thinksync/phone-themes4.jpg")}</div><div class="t-c">{live("thinksync")}</div><div class="t-r" aria-hidden="true">{frame("phone", "/img/shots/thinksync/phone-themes3.jpg")}</div></div>'
     if s == "meetcost":
-        return f'<div class="stage trio"><div class="t-l" aria-hidden="true">{frame("phone", "/img/shots/meetcost/people.jpg")}</div><div class="t-c">{live("meetcost")}</div><div class="t-r" aria-hidden="true">{frame("phone", "/img/shots/meetcost/results.jpg")}</div></div>'
+        return f'<div class="stage trio"><div class="t-l" aria-hidden="true">{frame("phone", "/img/shots/meetcost/home.jpg")}</div><div class="t-c">{live("meetcost")}</div><div class="t-r" aria-hidden="true">{frame("phone", "/img/shots/meetcost/results.jpg")}</div></div>'
     return ""
 
 # ---------------------------------------------------------------- home page
@@ -503,31 +527,20 @@ def home():
     ts, rest = BY["thinksync"], [BY["vanta-spatial"], BY["alyve-wall"], BY["meetcost"]]
     out = head("Redhead Games — Games with character, apps that earn their place",
                "Redhead Games makes games and apps for iPhone, iPad and Mac. Games: Noir Market and Aztlan Isle. Apps: ThinkSync, VANTA Spatial, ALYVE WALL and MeetCost.",
-               "/", SPLASH_HEAD)
+               "/", SPLASH_HEAD + extra("home-flagship.css"))
     out += "<body>\n" + SPLASH_BODY + """  <canvas id="waves" aria-hidden="true"></canvas>
   <div class="glow" aria-hidden="true"></div>
   <div class="page">
-""" + topbar() + """
+""" + topbar(home=True) + """
     <main id="main">
-      <div class="hero home-hero" id="top">
-        <div class="hero-brain rise" aria-hidden="true"><div class="float"><img src="/redhead-logo/images/brain.webp" alt="" width="597" height="630" /><span class="shine"></span></div></div>
-        <h1 class="rise">Games with character.<br /><span class="grad">Apps that earn their place.</span></h1>
-        <p class="lede rise">An independent studio by Ryan Mullen, making two kinds of thing for iPhone, iPad and Mac. Pick a side.</p>
-      </div>
-      <div class="doors">
-""" + door("games", noir, [aztlan], "Games", "Worlds to get lost in.",
-           "Darkly funny, beautifully made, and built to be played for hours.", "Explore the games") \
-    + door("apps", ts, rest, "Apps by Redhead Games", "Less to remember.",
-           "Calm, focused tools that each do one job well. No accounts, ever.", "See the apps") + """      </div>
-      <p class="fine center reveal">No ads. No tracking. No accounts.</p>
-
+""" + extra("home-flagship.html") + """
       <div class="zone zone-games" id="games">
         <section aria-labelledby="games-h">
           <p class="eyebrow">Games</p>
           <h2 id="games-h">Worlds to get lost in.</h2>
-          <p class="sub">Led by Noir Market, a darkly funny trading game, with Aztlan Isle's peaceful island civilisation alongside.</p>
+          <p class="sub">Build an island civilisation in Aztlan Isle, or peek at what’s in development.</p>
           <div class="apps">
-""" + app_card(noir, True) + app_card(aztlan) + """            <a class="app play-card reveal" href="/aztlan-isle/" id="play">
+""" + app_card(aztlan) + """            <a class="app play-card reveal" href="/aztlan-isle/" id="play">
               <p class="eyebrow">Play online</p>
               <img src="/img/aztlan-icon.jpg" alt="" width="96" height="96" loading="lazy" />
               <h3>Aztlan Isle in your browser</h3>
@@ -542,9 +555,9 @@ def home():
         <section aria-labelledby="apps-h">
           <p class="eyebrow">Apps by Redhead Games</p>
           <h2 id="apps-h">Small tools, done properly.</h2>
-          <p class="sub">Led by ThinkSync, a calm weekly planner. Each one does a single job well, looks good doing it, and never asks for an account.</p>
+          <p class="sub">Wallpaper tools and a meeting-cost timer, made by the same independent studio.</p>
           <div class="apps">
-""" + app_card(ts, True) + """          </div>
+          </div>
           <div class="apps three">
 """ + "".join(app_card(x) for x in rest) + """          </div>
         </section>
@@ -571,20 +584,24 @@ SHOWCASE = {
   "aztlan-isle": ("pair", ["aztlan-isle/mac-03-palace.jpg", "live:aztlan"]),
   "vanta-spatial": ("vanta", []),
   "alyve-wall": ("alyve", ["alyve-mac"]),
-  "meetcost": ("fan", ["meetcost/people.jpg", "live:meetcost", "meetcost/home.jpg"]),
-  "thinksync": ("fan", ["thinksync/phone-thoughts.jpg", "live:thinksync", "thinksync/phone-gifts.jpg"]),
+  "meetcost": ("fan", ["meetcost/home.jpg", "live:meetcost", "meetcost/results.jpg"]),
+  "thinksync": ("fan", ["thinksync/phone-themes2.jpg", "live:thinksync", "thinksync/phone-win.jpg"]),
 }
 TOUR = {
   "thinksync": [
-    ("phone", "thinksync/phone-week.jpg", "Your whole week, on one screen", "Seven days stacked like cards, today open. Type \u201ccall Sam tomorrow at 3pm\u201d and it lands in the right place. Finish a day and it folds shut."),
-    ("ipad", "thinksync/ipad-month.jpg", "The month, when you need it", "Step back to see the whole month, with a dot for every busy day, then tap any date to plan it."),
+    ("phone", "thinksync/phone-week.jpg", "Your whole week, on one screen", "Seven days stacked like cards, today open, with the weather on every day. Type \u201ccall Sam tomorrow at 3pm\u201d and it lands in the right place. Finish a day and it folds shut."),
+    ("phone", "cycle:thinksync/phone-week.jpg,thinksync/phone-themes2.jpg,thinksync/phone-themes3.jpg,thinksync/phone-themes4.jpg,thinksync/phone-themes5.jpg,thinksync/phone-themes6.jpg,thinksync/phone-themes7.jpg", "Seven themes from nature", "Reef, Night Swim, Cinnabar, Sun Dial and more. Each one recolours the whole app, the widgets and the app icon."),
+    ("ipad", "thinksync/ipad-month.jpg", "The month, beside your week", "On iPad and iPhone Duo your week stays on the left, with the month, Thoughts or Family beside it. Two-way sync keeps your iCloud, Google and Outlook calendars in step."),
     ("phone", "thinksync/phone-thoughts.jpg", "Empty your head", "Thoughts holds everything without a day yet. Shake your iPhone or just speak to catch one, and let Unfold turn a messy note into tasks."),
     ("phone", "thinksync/phone-tidy.jpg", "Tidy in a minute", "Your thoughts are dealt out one card at a time. Give it a day, keep it, or let it go."),
     ("phone", "thinksync/phone-plan.jpg", "Start the day well", "A gentle morning planner: three things that matter today, plus anything left over from before."),
+    ("phone", "thinksync/phone-win.jpg", "A small win, every day", "Daily Wins brings a tip, a habit or a line of wisdom each day, to keep, share or swipe away."),
     ("ipad", "thinksync/ipad-family.jpg", "Family, sorted", "Parent mode keeps tonight's bag, the school week, routines and holidays for every child in one place."),
     ("phone", "thinksync/phone-gifts.jpg", "A gift list for everyone", "Prices, links and budgets for each person, bought items ticked off, and the whole list locked with Face ID."),
     ("phone", "thinksync/phone-private.jpg", "Thoughts just for you", "Hold the brain button for two seconds to open private thoughts. Encrypted on this iPhone, never synced, never in search."),
+    ("phone", "thinksync/phone-memento.jpg", "Memento mori", "A gentle reminder not to take it all too seriously: what's left of today and the year, your life in weeks, and a Stoic thought for the day."),
     ("phone", "thinksync/phone-recap.jpg", "See your week come together", "A weekly recap shows what got done, your busiest day and what's still waiting, with no streaks to keep up."),
+    ("mac", "thinksync/mac-week-dark.jpg", "Coming to the Mac", "The whole week across your screen with Thoughts beside it, a menu bar that shows what's next, and a quick panel under the notch. On its way."),
   ],
   "noir-market": [
     ("phone", "noir-market/02_market.jpg", "Read the market", "Every city has its own cheap goods and its own big demand. Prices move every night, and big orders move the market against you."),
@@ -613,11 +630,12 @@ TOUR = {
     ("mac", "alyve-wall/mac-4.jpg", "Make it yours", "Fine-tune speed, amount, size and glow, add an LED dot-screen texture, and choose a loop from 5 to 30 seconds."),
   ],
   "meetcost": [
-    ("phone", "meetcost/people.jpg", "True people cost", "Add the people, their salaries and hours, the meeting length and preparation time. Employer on-costs are included."),
+    ("phone", "meetcost/home.jpg", "Know the cost before you book", "Your current meeting, the cost both ways and what you'd save, the moment you open the app."),
+    ("phone", "meetcost/people.jpg", "Real salaries, real cost", "Add the people, their salaries and hours, the meeting length and preparation time. Employer on-costs are included."),
     ("phone", "meetcost/results.jpg", "Teams or face to face?", "Add travel, mileage, rooms and catering against any Teams cost, and get a clear lower-cost answer."),
     ("phone", "meetcost/saving.jpg", "See what you'd save", "The cost per attendee and per minute, and exactly how much the cheaper option saves."),
-    ("phone", "live:meetcost", "A live cost timer", "With Pro, watch the cost tick up on screen, on your Lock Screen and in the Dynamic Island."),
-    ("phone", "meetcost/themes.jpg", "Six colour themes", "Each with a matching app icon."),
+    ("phone", "live:meetcost", "Watch it tick", "With Pro, watch the cost tick up on screen, on your Lock Screen and in the Dynamic Island."),
+    ("phone", "meetcost/themes.jpg", "Make it yours", "Eight colour palettes, each with a matching app icon."),
   ],
 }
 
@@ -686,7 +704,8 @@ def app_page(a):
       </section>
 """
     studio = "Redhead Games" if a["kind"] == "game" else "Apps by Redhead Games"
-    out = head(f"{a['name']} — {a['tagline']} | {studio}", a["desc"], a["path"],
+    pro = extra(a["extra_html"]) + "\n" if a.get("extra_html") else ""
+    out = head(f"{a['name']} — {a['tagline']} | {studio}", a["desc"], a["path"], extra(a["extra_css"]) if a.get("extra_css") else "",
                og_image=f"https://redhead.games{a['icon']}")
     out += f"""<body class="mood-{anchor}" style="--glow1: {a['card_tint']}">
   <canvas id="waves" aria-hidden="true"></canvas>
@@ -714,7 +733,7 @@ def app_page(a):
         <div class="features">{feats}</div>
       </section>
 
-{news}      <section aria-labelledby="faq-h">
+{pro}{news}      <section aria-labelledby="faq-h">
         <p class="eyebrow">Questions</p>
         <h2 id="faq-h">Good to know</h2>
         <p class="sub"></p>
@@ -792,12 +811,23 @@ def support():
         <p><a href="/apps/meetcost/privacy/">MeetCost privacy policy</a></p>
 
         <h2 id="thinksync">ThinkSync</h2>
+        <h3>Plan your week</h3>
+        <p>Tap a day to add a task. You can type a date and time in plain English, drag a task to another day, or swipe to complete it or move it to tomorrow. Use Calendar for the month view. The morning planner helps you pick three priorities, and the weekly recap shows how the week went. Go to Settings → Help to replay the guided tour.</p>
+        <h3>Capture and sort thoughts</h3>
+        <p>Put undated items in Thoughts. Tap the microphone or shake your iPhone to capture a thought by voice. Tidy lets you sort thoughts one card at a time; Unfold turns a note or pasted list into dated tasks. From another app, choose Share → ThinkSync to save a link or photo into Thoughts, today, tomorrow or a gift list.</p>
+        <h3>Family and school letters</h3>
+        <p>Turn on Parent mode in Settings → Family. The Family tab brings together recurring kit days, clubs, lunches, pick-ups and teacher notes. Tonight's Bag shows what to pack for the next school day. Colour-code each child and mark holidays and inset days so they're skipped. With Pro, you can add more children and use the school-letter scanner to read a letter you photograph.</p>
+        <h3>Gift lists</h3>
+        <p>Turn on Gift lists in Settings → Bottom bar, then open the Gift lists card in Thoughts. Save ideas with prices, links and notes, track bought and wrapped gifts, and set a budget per person. Pasting a shop link can fill in its title. One person's list is free; Pro adds more lists and the Face ID lock.</p>
+        <h3>Daily Wins and Memento Mori</h3>
+        <p>Settings → Daily Wins lets you choose a card, a pop-up, both or neither. Pro's Memento Mori view is the small skull beside the Thoughts title. It shows time remaining today and this year and can display an optional life-in-weeks grid. Turn it off in Settings → Thoughts.</p>
         <h3>Syncing between iPhone and iPad</h3>
         <p>ThinkSync syncs through your own iCloud. Make sure you're signed in to the same Apple Account on both devices and iCloud is turned on for ThinkSync in Settings.</p>
         <h3>Private thoughts</h3>
         <p>Hold the brain button for two seconds, then let go, to open them. They're encrypted on this device only and never sync, so there is no way to recover them if you forget your passcode and Face ID isn't set up. If your Pro subscription lapses you can still open and read the ones you've saved.</p>
-        <h3>Restore ThinkSync Pro</h3>
-        <p>Open Settings in ThinkSync, then ThinkSync Pro, and choose Restore Purchases.</p>
+        <h3>ThinkSync Pro and restoring purchases</h3>
+        <p>Open Settings → ThinkSync Pro for monthly, yearly or one-off lifetime access. Pro includes private thoughts, the month view and calendar events, additional gift lists and family tools, unlimited Unfold, week templates, flexible repeats, weekly review, timed reminders, auto-rollover, daily notes, Apple Reminders, widgets, Siri and Shortcuts, focus sessions and extra colours and icons. Search, sync and backups are free.</p>
+        <p>To restore access, select Restore Purchases in ThinkSync Pro using the Apple Account used to buy it. Manage recurring subscriptions in your device's Apple Account settings. Restoring Pro restores the purchase, not private thoughts or other local data.</p>
         <p><a href="/apps/thinksync/privacy/">ThinkSync privacy policy</a></p>
 
         <h2 id="vanta-spatial">VANTA Spatial</h2>
@@ -881,10 +911,39 @@ def thinksync_privacy():
     ]
     body = """        <p class="eyebrow" style="text-align:left">ThinkSync</p>
         <h1>Privacy policy</h1>
-        <p class="meta">Applies to the ThinkSync app for iPhone and iPad. Last updated 12 December 2026.</p>
-        <p class="lede">ThinkSync does not collect, store, sell or share any personal data.</p>
-""" + "\n".join(f"        <h2>{e(h)}</h2>\n        <p>{e(t)}</p>" for h, t in secs) + """
-        <p><a href="/apps/thinksync/">Back to ThinkSync</a></p>"""
+        <p class="meta">Applies to the ThinkSync app for iPhone and iPad. Last updated 17 December 2026.</p>
+        <p class="lede">Redhead Games does not receive or collect your planner data through ThinkSync. Your device, your private iCloud account and the Apple services you choose to use handle data as described below.</p>
+        <h2>Your plans stay yours</h2>
+        <p>Tasks, thoughts, notes and settings are stored on your iPhone or iPad. ThinkSync does not send them to us or to any server we operate.</p>
+        <h2>iCloud sync</h2>
+        <p>If iCloud is on, your plans sync between your devices through your own private iCloud account using Apple&#x27;s CloudKit. We cannot access this data. You can turn iCloud off for ThinkSync in your device settings.</p>
+        <h2>Private thoughts</h2>
+        <p>Private thoughts are encrypted on your device with a key kept in your device&#x27;s Keychain. They never sync, never appear in search and never show in widgets.</p>
+        <h2>Voice and Siri</h2>
+        <p>When you speak a thought, Apple&#x27;s speech recognition turns it into text, on your device where possible. If you use Siri or Shortcuts, Apple handles that request. We never receive your recordings.</p>
+        <h2>Calendar, Reminders and notifications</h2>
+        <p>If you allow it, ThinkSync reads your calendar events and Apple Reminders on your device to show them alongside your plans, and schedules reminders as local notifications. None of this leaves your device.</p>
+        <h2>Shared items</h2>
+        <p>Text, links and photos you share into ThinkSync from other apps are stored in the app on your device.</p>
+        <h2>School-letter scanning and the camera</h2>
+        <p>If you choose to photograph a school letter in Family, ThinkSync uses the camera only for that scan. Redhead Games does not receive the letter or its contents.</p>
+
+        <h2>Weather</h2>
+        <p>Weather is off until you switch it on. ThinkSync then asks Apple Weather (WeatherKit) for the forecast using your approximate location, or a place you type in. Apple handles that request; Redhead Games does not receive your location. The forecast is cached on your device for up to three hours.</p>
+
+        <h2>Gift-link previews</h2>
+        <p>If you paste a shop link into a gift list, ThinkSync can request that page directly from your device to find its title. The shop's website receives the page request; it is not sent through a Redhead Games server.</p>
+
+        <h2>Daily Wins and Memento Mori</h2>
+        <p>Daily Wins can recognise progress from your tasks on your device. If you enter a birthday for the optional life-in-weeks view in Memento Mori, it stays on your device. If you choose to share a card or grid, it goes to the destination you choose.</p>
+
+        <h2>Purchases</h2>
+        <p>ThinkSync Pro is processed by Apple. We never see your payment details. Apple tells the app only whether Pro is active.</p>
+        <h2>No tracking or advertising</h2>
+        <p>No accounts, no advertising, no analytics and no third-party SDKs. ThinkSync does not use advertising identifiers.</p>
+        <h2>Your rights and contact</h2>
+        <p>Your data stays on your device and in your own iCloud, so you can view, change or delete it at any time, or delete the app. Questions about this notice can be sent to ryanmullenuk@yahoo.co.uk. You may also complain to the Information Commissioner&#x27;s Office (ico.org.uk).</p>
+        <p><a href="/apps/thinksync/">Back to ThinkSync</a> · <a href="/support/#thinksync">ThinkSync support</a></p>"""
     return doc_page("ThinkSync privacy policy", "How the ThinkSync app handles your information.", "/apps/thinksync/privacy/", body)
 
 def redirect(to):

@@ -338,10 +338,10 @@
   // ---- MeetCost: a quarterly planning meeting, face to face, at £27.26 a minute.
   document.querySelectorAll(".meetcost-live").forEach(function (screen) {
     var el = screen.querySelector("[data-mc=el]"), cost = screen.querySelector("[data-mc=cost]");
-    var start = 24 * 60 + 47, perSec = 27.26 / 60, base = 675.86, t0 = performance.now();
+    var start = 31 * 60 + 17, perSec = 27.26 / 60, base = 853.01, t0 = performance.now();
     function pad(n) { return (n < 10 ? "0" : "") + n; }
     function paint() {
-      var s = ((performance.now() - t0) / 1000) % 150; // loops before the £750 milestone
+      var s = ((performance.now() - t0) / 1000) % 150; // loops well before the £1,000 milestone
       var secs = Math.floor(start + s);
       el.textContent = pad(Math.floor(secs / 3600)) + ":" + pad(Math.floor(secs / 60) % 60) + ":" + pad(secs % 60);
       cost.textContent = "£" + (base + s * perSec).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -425,7 +425,17 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.querySelectorAll(".thinksync-live").forEach(function (el) {
     var timer = 0;
-    function play() { el.classList.remove("ts-on"); void el.offsetWidth; el.classList.add("ts-on"); }
+    var sp = el.querySelector(".ts-splash"), dot = el.querySelector(".ts-word b");
+    function play() {
+      el.classList.remove("ts-on"); void el.offsetWidth;
+      // Where today's card should land: the full stop after "thinksync".
+      if (sp && dot) {
+        var a = sp.getBoundingClientRect(), d = dot.getBoundingClientRect(), k = sp.offsetWidth / (a.width || 1);
+        sp.style.setProperty("--dx", (d.left + d.width / 2 - a.left - a.width / 2) * k + "px");
+        sp.style.setProperty("--dy", (d.top + d.height / 2 - a.top - a.height / 2) * k + "px");
+      }
+      el.classList.add("ts-on");
+    }
     new IntersectionObserver(function (es) {
       clearInterval(timer);
       if (es[0].isIntersecting) { play(); timer = setInterval(play, 10500); }
